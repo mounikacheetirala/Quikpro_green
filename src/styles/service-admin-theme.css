@@ -1,0 +1,219 @@
+/* Home-service admin pages reuse the same ca-* components as the uploaded
+   catalogue/category/item management pages. This file only adds service needs. */
+.sa-admin-page {
+  min-height: 80vh;
+}
+
+.sa-admin-page .ca-heading {
+  align-items: flex-start;
+}
+
+.sa-admin-page .ca-section-heading {
+  gap: 24px;
+}
+
+.sa-admin-page .ca-stat-grid.five {
+  margin-top: 25px;
+}
+
+.sa-admin-page .ca-catalog-title {
+  flex: 1;
+}
+
+.sa-admin-page .ca-table td {
+  font-size: .86rem;
+}
+
+.sa-admin-page .ca-table td:nth-child(1) {
+  min-width: 250px;
+}
+
+.sa-admin-page .ca-table td:last-child {
+  min-width: 150px;
+}
+
+.sa-admin-page .ca-form-card {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.sa-admin-page .ca-image-editor>p {
+  color: var(--qp-muted);
+  margin: 0 0 14px;
+}
+
+.sa-admin-page .sa-middle-align {
+  align-items: center;
+}
+
+.sa-admin-page .ca-catalog-card .ca-actions {
+  justify-content: flex-end;
+}
+
+.sa-admin-page .ca-image-inputs .ca-button {
+  width: fit-content;
+}
+
+.sa-admin-page .ca-alert.info {
+  margin: 0;
+}
+
+.sa-admin-page .ca-meta-row {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 850px) {
+
+  .sa-admin-page .ca-heading,
+  .sa-admin-page .ca-catalog-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sa-admin-page .ca-stat-grid.five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sa-admin-page .ca-two-column,
+  .sa-admin-page .ca-three-column,
+  .sa-admin-page .ca-image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .sa-admin-page .ca-stat-grid.five {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sa-admin-page .ca-catalog-header {
+    padding: 15px;
+  }
+
+  .sa-admin-page .ca-category-thumb {
+    width: 55px;
+    height: 55px;
+  }
+
+  .sa-admin-page .ca-heading h1 {
+    font-size: 2rem;
+  }
+}
+
+.sa-select-services {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.sa-select-services legend {
+  font-weight: 600;
+  color: var(--qp-text);
+}
+
+.sa-select-services details {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 0;
+}
+
+.sa-select-services summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sa-service-options {
+  padding: 12px 0 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sa-service-option {
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+}
+
+.sa-service-option input {
+  width: 16px !important;
+  height: 16px;
+  min-height: 16px !important;
+}
+
+@media(max-width:700px) {
+  .sa-service-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Admin-only provider assignments and configurable KYC panels */
+.sa-provider-section {
+  border-top: 1px solid #e5e7eb;
+  padding: 18px 22px;
+}
+
+.sa-provider-section>summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--qp-text);
+}
+
+.sa-provider-section>p {
+  color: var(--qp-muted);
+  font-size: 1rem;
+  margin: 10px 0 16px;
+}
+
+.sa-provider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+  max-width: 700px;
+  font-weight: 600;
+}
+
+.sa-provider-field input,
+.sa-provider-field select,
+.sa-provider-field textarea,
+.sa-provider-manual input,
+.sa-provider-manual select,
+.sa-provider-manual textarea {
+  width: 100%;
+  min-height: var(--qp-control-height);
+  border: 1px solid var(--qp-border);
+  border-radius: 9px;
+  padding: 11px;
+  background: white;
+  color: var(--qp-text);
+}
+
+.sa-provider-manual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 900px;
+}
+
+.sa-provider-manual label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 650;
+}
+
+.sa-provider-manual button {
+  align-self: end;
+}
+
+@media(max-width:720px) {
+  .sa-provider-manual {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Service admin pages inherit --qp-page-gutter from .ca-page-container */
+.sa-admin-page {
+  width: 100%;
+  box-sizing: border-box;
+}

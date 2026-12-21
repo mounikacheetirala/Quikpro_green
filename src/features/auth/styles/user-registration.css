@@ -1,0 +1,402 @@
+.user-register-page .react-auth-logo{
+    display:none;
+  }
+
+  @media(min-width:761px){
+    .user-register-page .react-auth-form-column{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding-left:0 !important;
+      padding-right:0 !important;
+      box-sizing:border-box;
+    }
+
+    .user-register-page .react-auth-card{
+      width:100%;
+      max-width:660px;
+      margin-left:auto !important;
+      margin-right:auto !important;
+      padding:clamp(28px,3.2vw,44px) !important;
+      box-sizing:border-box;
+    }
+  }
+
+  .user-register-page .user-register-form,
+  .user-register-page .user-register-complete{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  .user-register-page .user-register-form{
+    width:100% !important;
+    max-width:520px !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    padding:0 !important;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    box-sizing:border-box;
+  }
+
+  .user-register-page .user-register-form > h1,
+  .user-register-page .user-register-form > .react-auth-eyebrow{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+    box-sizing:border-box;
+    text-align:left;
+  }
+
+  .user-register-page .user-register-form > .react-auth-eyebrow{
+    width:fit-content !important;
+    max-width:100% !important;
+    margin-bottom:0 !important;
+    padding:7px 12px !important;
+  }
+
+  .user-register-page .user-register-form > h1{
+    margin-top:0 !important;
+    margin-bottom:0 !important;
+    font-size:clamp(2.15rem,4vw,3.25rem) !important;
+    line-height:1.02 !important;
+  }
+
+  .user-register-page .user-register-intro{
+    margin:0 !important;
+    color:#62626b !important;
+    font-size:1rem !important;
+    line-height:1.55 !important;
+  }
+
+  .user-register-page .react-auth-field{
+    width:100%;
+    max-width:none;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .user-register-page .react-auth-field input,
+  .user-register-page .react-auth-field textarea{
+    width:100%;
+    max-width:520px;
+    box-sizing:border-box;
+    border-radius:13px !important;
+    border:1px solid var(--qp-border) !important;
+    background:#ffffff !important;
+    color:#17171c !important;
+    font:inherit;
+    box-shadow:none !important;
+    transition:
+      border-color .18s ease,
+      box-shadow .18s ease,
+      transform .18s ease;
+  }
+
+  .user-register-page .react-auth-field input{
+    min-height:46px;
+    height:46px;
+    padding:10px 13px !important;
+  }
+
+  .user-register-page .react-auth-field textarea{
+    min-height:105px;
+    padding:11px 13px !important;
+    resize:vertical;
+  }
+
+  .user-register-page .react-auth-field input:focus,
+  .user-register-page .react-auth-field textarea:focus{
+    outline:none;
+    border-color:#02464f !important;
+    box-shadow:0 0 0 3px var(--qp-focus) !important;
+  }
+
+  .user-register-page .user-register-button,
+  .user-register-page .user-register-link-button{
+    width:100%;
+    max-width:none;
+    min-height:46px;
+    margin:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 16px;
+    border:1px solid #02464f !important;
+    border-radius:12px !important;
+    background:#ffffff !important;
+    color:#02464f !important;
+    font:inherit;
+    font-size:.9rem;
+    font-weight:600;
+    line-height:1.2;
+    text-align:center;
+    text-decoration:none;
+    box-shadow:none !important;
+    cursor:pointer;
+    transition:
+      background-color .2s ease,
+      border-color .2s ease,
+      color .2s ease,
+      transform .2s ease;
+  }
+
+  .user-register-page .user-register-link-button{
+    border-color:#02464f !important;
+    background:#ffffff !important;
+    color:#02464f !important;
+  }
+
+  .user-register-page .user-register-button:hover:not(:disabled),
+  .user-register-page .user-register-link-button:hover{
+    border-color:#02464f !important;
+    background:#fafafa !important;
+    color:#02464f !important;
+    transform:translateY(-1px);
+  }
+
+  .user-register-page .user-register-button:focus-visible,
+  .user-register-page .user-register-link-button:focus-visible{
+    outline:3px solid var(--qp-focus);
+    outline-offset:2px;
+  }
+
+  .user-register-page .user-register-button:disabled{
+    cursor:not-allowed;
+    opacity:.55;
+  }
+
+  .user-register-page .user-register-actions{
+    width:100%;
+    max-width:none;
+    margin:2px 0 0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .user-register-page .user-register-secondary-actions{
+    width:100%;
+    max-width:none;
+    margin:2px 0 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .user-register-page .user-register-secondary-actions .user-register-button{
+    width:100%;
+    min-width:0;
+  }
+
+  .user-register-page .react-auth-attempts{
+    width:100%;
+    max-width:520px;
+    margin:-5px auto 0;
+  }
+
+  .user-register-page .user-register-complete{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .user-register-page .user-register-complete > *{
+    width:100%;
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .user-register-page .react-auth-mobile-image{
+    margin-bottom:2px;
+  }
+
+  @media(max-width:600px){
+    .user-register-page .user-register-form,
+    .user-register-page .user-register-complete{
+      max-width:100%;
+    }
+
+    .user-register-page .react-auth-field,
+    .user-register-page .user-register-button,
+    .user-register-page .user-register-link-button,
+    .user-register-page .user-register-actions,
+    .user-register-page .user-register-secondary-actions,
+    .user-register-page .react-auth-attempts,
+    .user-register-page .user-register-form > h1,
+    .user-register-page .user-register-form > .react-auth-eyebrow{
+      max-width:100%;
+    }
+
+    .user-register-page .user-register-secondary-actions{
+      grid-template-columns:1fr;
+    }
+  }
+
+  /* Mobile refinement for User Registration only */
+  @media(max-width:760px){
+    .user-register-page .react-auth-split-layout{
+      width:100%;
+      display:block !important;
+      min-height:100dvh;
+    }
+
+    .user-register-page .react-auth-image-column{
+      display:none !important;
+    }
+
+    .user-register-page .user-register-form,
+    .user-register-page .user-register-complete{
+      width:100% !important;
+      max-width:none !important;
+      margin:0 !important;
+      padding:0 !important;
+      gap:15px;
+    }
+
+    .user-register-page .react-auth-eyebrow{
+      width:100% !important;
+      margin:0 !important;
+      padding:0 !important;
+      font-size:.72rem !important;
+      letter-spacing:.08em !important;
+      text-align:left !important;
+    }
+
+    .user-register-page .react-auth-mobile-image{
+      width:100%;
+      max-width:none;
+      margin:2px auto 10px !important;
+      display:block !important;
+      overflow:hidden;
+      border-radius:16px;
+    }
+
+    .user-register-page .react-auth-mobile-image .react-auth-side-image{
+      width:100%;
+      height:auto;
+      max-height:240px;
+      display:block;
+      object-fit:contain;
+      object-position:center;
+    }
+
+    .user-register-page .react-auth-field{
+      width:100%;
+      max-width:none;
+      margin:0;
+      gap:6px;
+    }
+
+    .user-register-page .react-auth-field > span{
+      font-size:.86rem;
+      line-height:1.2;
+    }
+
+    .user-register-page .react-auth-field input{
+      width:100%;
+      max-width:none;
+      height:44px;
+      min-height:44px;
+      padding:9px 12px !important;
+      border-radius:12px !important;
+      font-size:.94rem !important;
+    }
+
+    .user-register-page .react-auth-field textarea{
+      width:100%;
+      max-width:none;
+      min-height:92px;
+      padding:10px 12px !important;
+      border-radius:12px !important;
+      font-size:.94rem !important;
+    }
+
+    .user-register-page .user-register-button,
+    .user-register-page .user-register-link-button{
+      width:100%;
+      max-width:none;
+      min-height:44px;
+      padding:10px 13px;
+      border-radius:12px !important;
+      font-size:.86rem;
+    }
+
+    .user-register-page .user-register-actions{
+      width:100%;
+      max-width:none;
+      gap:11px;
+      margin-top:1px;
+    }
+
+    .user-register-page .user-register-secondary-actions{
+      width:100%;
+      max-width:none;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+
+    .user-register-page .react-auth-otp-field input{
+      font-size:1.05rem !important;
+      letter-spacing:.2em;
+      text-align:center;
+    }
+
+    .user-register-page .react-auth-attempts{
+      width:100%;
+      max-width:none;
+      margin:-3px 0 0;
+      font-size:.76rem;
+    }
+
+    .user-register-page .react-auth-notice{
+      width:100%;
+      box-sizing:border-box;
+      margin-bottom:12px;
+      font-size:.82rem;
+      line-height:1.4;
+    }
+  }
+
+  @media(max-width:420px){
+    .user-register-page .user-register-form{
+      gap:13px;
+    }
+
+    .user-register-page .react-auth-mobile-image{
+      width:100%;
+      max-width:none;
+      margin-left:auto !important;
+      margin-right:auto !important;
+    }
+
+    .user-register-page .react-auth-mobile-image .react-auth-side-image{
+      max-height:280px;
+    }
+
+    .user-register-page .react-auth-field input{
+      height:42px;
+      min-height:42px;
+      font-size:.9rem !important;
+    }
+
+    .user-register-page .react-auth-field textarea{
+      min-height:84px;
+      font-size:.9rem !important;
+    }
+
+    .user-register-page .user-register-button,
+    .user-register-page .user-register-link-button{
+      min-height:42px;
+      font-size:.83rem;
+    }
+  }

@@ -1,0 +1,1095 @@
+.react-address-form-page {
+
+    --address-olive: #02464f;
+
+    --address-olive-hover: #02464f;
+
+    --address-olive-soft: #e5e7eb;
+
+    --address-ink: #17171c;
+
+    --address-muted: #62626b;
+
+    --address-border: #e5e7eb;
+    --address-page-gutter: var(--qp-page-gutter);
+
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+
+    padding: var(--qp-page-block) var(--address-page-gutter) 48px;
+
+    box-sizing: border-box;
+
+    background: var(--qp-page-background);
+
+    color: var(--address-ink);
+
+    font-family: Geist, Inter, "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+
+  }
+
+
+
+  .react-address-form-page *,
+
+  .react-address-form-page *::before,
+
+  .react-address-form-page *::after {
+
+    box-sizing: border-box;
+
+    font-family: Geist, Inter, "Segoe UI", system-ui, sans-serif !important;
+
+  }
+
+
+
+  .address-form-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 24px;
+
+    padding: var(--qp-card-padding);
+
+    border: 1px solid var(--qp-border-strong);
+
+    border-left: 4px solid #02464f;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow: var(--qp-shadow-raised);
+
+  }
+
+
+
+  .address-form-eyebrow {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--address-olive);
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.09em;
+
+    text-transform: uppercase;
+
+  }
+
+
+
+  .address-form-heading h1 {
+
+    margin: 0;
+
+    color: var(--address-ink);
+
+    font-size: clamp(1.75rem, 2.2vw, 2rem);
+    font-weight: 600;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.04em;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-heading p {
+
+    max-width: 760px;
+
+    margin: 10px 0 0;
+
+    color: var(--address-muted);
+
+    line-height: 1.55;
+
+  }
+
+
+
+  .address-form-button {
+
+    min-height: 44px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--address-olive);
+
+    border-radius: 12px;
+
+    font: inherit;
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+
+      transform 150ms ease,
+
+      background-color 150ms ease,
+
+      border-color 150ms ease;
+
+  }
+
+
+
+  .address-form-button:hover {
+
+    transform: translateY(-1px);
+
+  }
+
+
+
+  .address-form-button:disabled {
+
+    cursor: wait;
+
+    opacity: 0.62;
+
+    transform: none;
+
+  }
+
+
+
+  .address-form-button:focus-visible,
+
+  .address-form-field input:focus-visible,
+
+  .address-form-field select:focus-visible,
+
+  .address-form-map a:focus-visible {
+
+    outline: 3px solid rgba(2, 70, 79, 0.24);
+
+    outline-offset: 3px;
+
+  }
+
+
+
+  .address-form-button-primary {
+
+    border-color: var(--address-olive);
+
+    background: #ffffff;
+
+    color: var(--address-olive);
+
+    box-shadow: none;
+
+  }
+
+
+
+  .address-form-button-primary:hover {
+
+    border-color: var(--address-olive);
+
+    background: #fafafa;
+
+    color: var(--address-olive);
+
+  }
+
+
+
+  .address-form-button-secondary {
+
+    border-color: var(--address-olive);
+
+    background: #ffffff;
+
+    color: var(--address-olive);
+
+  }
+
+
+
+  .address-form-button-secondary:hover {
+
+    border-color: var(--address-olive);
+
+    background: var(--address-olive-soft);
+
+  }
+
+
+
+  .address-form-card {
+
+    padding: 24px;
+
+    border: 1px solid var(--address-border);
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    box-shadow: 0 18px 46px rgba(2, 70, 79, 0.08);
+
+  }
+
+
+
+  .address-form-location-card {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 22px;
+
+    margin-bottom: 14px;
+
+    padding: 18px;
+
+    border: 1px solid var(--address-border);
+
+    border-radius: 16px;
+
+    background: #02464f;
+
+  }
+
+
+
+  .address-form-location-card strong {
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-location-card p {
+
+    margin: 6px 0 0;
+
+    color: #ffffff;
+
+    line-height: 1.5;
+
+  }
+
+
+
+  .address-form-location-status {
+
+    min-height: 22px;
+
+    margin-bottom: 14px;
+
+    color: var(--address-muted);
+
+    font-size: 0.84rem;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-location-status.success {
+
+    color: var(--address-olive);
+
+  }
+
+
+
+  .address-form-location-status.error {
+
+    color: #02464f;
+
+  }
+
+
+
+  .address-form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+  }
+
+  @media (min-width: 1440px) {
+
+    .address-form-grid {
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+  }
+
+
+
+  .address-form-field {
+
+    display: grid;
+
+    gap: 7px;
+
+    color: var(--address-ink);
+
+    font-size: 0.84rem;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-field-wide {
+
+    grid-column: 1 / -1;
+
+  }
+
+
+
+  .address-form-field input,
+
+  .address-form-field select {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--address-border);
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: var(--address-ink);
+
+    font: inherit;
+
+    font-weight: 500;
+
+    outline: none;
+
+  }
+
+
+
+  .address-form-field input:focus,
+
+  .address-form-field select:focus {
+
+    border-color: var(--address-olive);
+
+    box-shadow: 0 0 0 3px rgba(2, 70, 79, 0.16);
+
+  }
+
+
+
+  .address-form-map {
+
+    min-height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    margin-top: 18px;
+
+    padding: 12px 14px;
+
+    border: 1px dashed var(--address-border);
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+  }
+
+
+
+  .address-form-map a {
+
+    color: var(--address-olive);
+
+    font-size: 0.86rem;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-map a:hover {
+
+    color: var(--address-olive-hover);
+
+  }
+
+
+
+  .address-form-map-empty {
+
+    color: var(--address-muted);
+
+    font-size: 0.84rem;
+
+  }
+
+
+
+  .address-form-default {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+    color: var(--address-ink);
+
+    font-size: 0.88rem;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-default input {
+
+    width: 18px;
+
+    height: 18px;
+
+    accent-color: var(--address-olive);
+
+  }
+
+
+
+  .address-form-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--address-border);
+
+  }
+
+
+
+  .address-form-alert,
+
+  .address-form-loading {
+
+    margin-bottom: 20px;
+
+    padding: 15px 17px;
+
+    border-radius: 13px;
+
+  }
+
+
+
+  .address-form-alert {
+
+    border: 1px solid #fafafa;
+
+    background: #e5e7eb;
+
+    color: #02464f;
+
+    font-weight: 600;
+
+  }
+
+
+
+  .address-form-alert ul {
+
+    margin: 9px 0 0;
+
+    padding-left: 20px;
+
+  }
+
+
+
+  .address-form-loading {
+
+    border: 1px solid var(--address-border);
+
+    background: #ffffff;
+
+    color: var(--address-muted);
+
+    text-align: center;
+
+  }
+
+
+
+  @media (max-width: 1000px) {
+
+    .react-address-form-page {
+
+      width: 100%;
+
+      max-width: none;
+
+      padding-top: 28px;
+      padding-right: var(--address-page-gutter);
+      padding-bottom: 50px;
+      padding-left: var(--address-page-gutter);
+
+    }
+
+  }
+
+
+
+  @media (max-width: 700px) {
+
+    .react-address-form-page {
+
+      min-height: 100dvh;
+
+      padding-top: 12px;
+      padding-right: var(--address-page-gutter);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      padding-left: var(--address-page-gutter);
+
+      background: #e5e7eb;
+
+    }
+
+
+
+    /* Compact mobile header: keep title and Back action on one row. */
+
+    .address-form-heading {
+
+      width: 100%;
+
+      display: grid;
+
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      align-items: center;
+
+      gap: 9px;
+
+      margin: 0 0 12px;
+
+      padding: 2px 0 0;
+
+    }
+
+
+
+    .address-form-heading > div {
+
+      min-width: 0;
+
+    }
+
+
+
+    .address-form-eyebrow,
+
+    .address-form-heading p {
+
+      display: none;
+
+    }
+
+
+
+    .address-form-heading h1 {
+
+      margin: 0;
+
+      font-size: clamp(1.42rem, 6.4vw, 1.72rem);
+
+      line-height: 1.05;
+
+      letter-spacing: -0.035em;
+
+    }
+
+
+
+    .address-form-heading .address-form-button {
+
+      width: auto;
+
+      min-height: 36px;
+
+      padding: 7px 10px;
+
+      border-radius: 9px;
+
+      box-shadow: none;
+
+      font-size: .7rem;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .address-form-alert,
+
+    .address-form-loading {
+
+      margin-bottom: 10px;
+
+      padding: 12px 11px;
+
+      border-radius: 12px;
+
+      font-size: .82rem;
+
+      line-height: 1.35;
+
+    }
+
+
+
+    .address-form-alert ul {
+
+      margin-top: 6px;
+
+      padding-left: 17px;
+
+    }
+
+
+
+    /* Make the form feel like part of the page instead of a large desktop card. */
+
+    .address-form-card {
+
+      width: 100%;
+
+      padding: 12px;
+
+      border-radius: 15px;
+
+      box-shadow: 0 8px 22px rgba(2, 70, 79, .055);
+
+    }
+
+
+
+    .address-form-location-card {
+
+      align-items: stretch;
+
+      flex-direction: column;
+
+      gap: 10px;
+
+      margin-bottom: 8px;
+
+      padding: 11px;
+
+      border-radius: 12px;
+
+    }
+
+
+
+    .address-form-location-card strong {
+
+      font-size: .92rem;
+
+      line-height: 1.1;
+
+    }
+
+
+
+    .address-form-location-card p {
+
+      margin-top: 4px;
+
+      font-size: .76rem;
+
+      line-height: 1.35;
+
+    }
+
+
+
+    .address-form-location-card .address-form-button {
+
+      width: 100%;
+
+      min-height: 39px;
+
+      padding: 8px 10px;
+
+      border-radius: 9px;
+
+      font-size: .76rem;
+
+    }
+
+
+
+    .address-form-location-status {
+
+      min-height: 0;
+
+      margin: 0 0 9px;
+
+      padding: 0 2px;
+
+      font-size: .73rem;
+
+      line-height: 1.3;
+
+    }
+
+
+
+    .address-form-location-status:empty {
+
+      display: none;
+
+    }
+
+
+
+    .address-form-grid {
+
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 10px;
+
+    }
+
+
+
+    .address-form-field-wide {
+
+      grid-column: auto;
+
+    }
+
+
+
+    .address-form-field {
+
+      gap: 5px;
+
+      font-size: .76rem;
+
+      line-height: 1.2;
+
+    }
+
+
+
+    .address-form-field input,
+
+    .address-form-field select {
+
+      min-height: 43px;
+
+      padding: 9px 10px;
+
+      border-radius: 9px;
+
+      font-size: 16px;
+
+    }
+
+
+
+    .address-form-map {
+
+      min-height: 40px;
+
+      margin-top: 11px;
+
+      padding: 10px 11px;
+
+      border-radius: 10px;
+
+    }
+
+
+
+    .address-form-map a,
+
+    .address-form-map-empty {
+
+      font-size: .75rem;
+
+      line-height: 1.3;
+
+    }
+
+
+
+    .address-form-default {
+
+      min-height: 40px;
+
+      margin-top: 10px;
+
+      padding: 8px 9px;
+
+      gap: 8px;
+
+      border: 1px solid var(--address-border);
+
+      border-radius: 10px;
+
+      background: #ffffff;
+
+      font-size: .78rem;
+
+    }
+
+
+
+    .address-form-default input {
+
+      width: 17px;
+
+      height: 17px;
+
+      flex: 0 0 17px;
+
+    }
+
+
+
+    .address-form-actions {
+
+      display: grid;
+
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+
+      gap: 7px;
+
+      margin-top: 12px;
+
+      padding-top: 11px;
+
+    }
+
+
+
+    .address-form-actions .address-form-button {
+
+      width: 100%;
+
+      min-width: 0;
+
+      min-height: 40px;
+
+      padding: 8px 7px;
+
+      border-radius: 9px;
+
+      font-size: .76rem;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .address-form-actions .address-form-button-primary {
+
+      box-shadow: none;
+
+    }
+
+  }
+
+
+
+  @media (max-width: 390px) {
+
+    .react-address-form-page {
+
+      --address-page-gutter: var(--qp-page-gutter);
+
+    }
+
+
+
+    .address-form-heading {
+
+      gap: 6px;
+
+    }
+
+
+
+    .address-form-heading h1 {
+
+      font-size: 1.34rem;
+
+    }
+
+
+
+    .address-form-heading .address-form-button {
+
+      padding-inline: 8px;
+
+      font-size: .66rem;
+
+    }
+
+
+
+    .address-form-card {
+
+      padding: 10px;
+
+      border-radius: 13px;
+
+    }
+
+
+
+    .address-form-location-card {
+
+      padding: 10px;
+
+    }
+
+
+
+    .address-form-grid {
+
+      gap: 9px;
+
+    }
+
+
+
+    .address-form-actions {
+
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+
+      gap: 6px;
+
+    }
+
+
+
+    .address-form-actions .address-form-button {
+
+      min-height: 38px;
+
+      font-size: .71rem;
+
+    }
+
+  }
+
+  /* ================================================================
+     ADDRESS FORM — SAME HORIZONTAL GUTTER AS PUBLIC ORDER PAGE
+     ================================================================ */
+
+
+
+
+
+  .react-address-form-page,
+  .address-form-heading,
+  .address-form-card,
+  .address-form-alert,
+  .address-form-loading {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .address-form-heading,
+  .address-form-card,
+  .address-form-alert,
+  .address-form-loading {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+
+/* =========================================================
+   MOBILE FIT FIX (CSS only)
+   The compact mobile header keeps no card chrome, so the old
+   left accent bar / border / shadow no longer clip at the edge.
+========================================================= */
+@media (max-width: 700px) {
+  .address-form-heading {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 4px 0 0;
+  }
+}

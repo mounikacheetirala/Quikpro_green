@@ -1,0 +1,57 @@
+:root {
+  --qp-brand: #02464f;
+  --qp-text: #17171c;
+  --qp-muted: #62626b;
+  --qp-surface: #ffffff;
+  --qp-surface-soft: #fafafa;
+  --qp-page-background: #f7f7f9;
+  --qp-border: #e5e7eb;
+  --qp-border-strong: rgba(2, 70, 79, 0.2);
+  --qp-focus: rgba(2, 70, 79, 0.14);
+  --qp-shadow: 0 8px 24px rgba(2, 70, 79, 0.07);
+  --qp-shadow-raised: 0 14px 34px rgba(2, 70, 79, 0.1);
+
+  /* ---- Layout: fluid full-width spacing system ----
+     --qp-page-gutter : equal horizontal padding on BOTH sides
+                        Mobile 16px, Tablet 20px, Desktop 24px, Large desktop 32px
+     --qp-content-max : none (fluid full-width containers; text/forms set local limits)
+     --qp-edge        : side padding for full-width bars and page containers
+     --qp-content-box : none (replaces legacy 1600px cap) */
+  --qp-content-max: none;
+  --qp-page-gutter: 16px;
+  --qp-edge: var(--qp-page-gutter);
+  --qp-content-box: none;
+
+  --qp-page-block: 24px;
+  --qp-card-padding: 20px;
+  --qp-card-radius: 12px;
+  --qp-control-height: 44px;
+}
+
+/* Tablet: 20px */
+@media (min-width: 621px) {
+  :root {
+    --qp-page-gutter: 20px;
+  }
+}
+
+/* Desktop: 24px */
+@media (min-width: 1024px) {
+  :root {
+    --qp-page-gutter: 24px;
+  }
+}
+
+/* Large desktop & ultra-wide: 32px */
+@media (min-width: 1440px) {
+  :root {
+    --qp-page-gutter: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --qp-page-block: 16px;
+    --qp-card-padding: 16px;
+  }
+}

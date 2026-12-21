@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QuikPro">
+  <rect width="64" height="64" rx="14" fill="#02464f"/>
+  <path d="M17 14h22c10 0 17 7 17 17 0 7-4 13-10 16l8 8H43l-6-6H17C7 49 1 42 1 32S7 14 17 14Zm1 9c-5 0-8 4-8 9s3 8 8 8h11l-6-6h11l5 5c5-1 8-4 8-8 0-5-4-8-9-8H18Z" fill="#fff"/>
+</svg>
+

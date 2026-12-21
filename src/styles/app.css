@@ -1,0 +1,136 @@
+.route-page-fallback {
+  min-height: 42vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  color: #02464f;
+  background: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.qp-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10000;
+  padding: 10px 14px;
+  border: 2px solid #02464f;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #02464f;
+  font-weight: 650;
+  transform: translateY(-160%);
+}
+
+.qp-skip-link:focus {
+  transform: translateY(0);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+.qp-system-page {
+  min-height: 68vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 80px) var(--qp-edge, 24px);
+  box-sizing: border-box;
+  background: #fafafa;
+}
+
+.qp-system-card {
+  width: min(100%, 640px);
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid #02464f;
+  border-radius: 18px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(2, 70, 79, 0.08);
+}
+
+.qp-system-code {
+  margin: 0;
+  color: #02464f;
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  font-weight: 650;
+  line-height: 0.9;
+}
+
+.qp-system-eyebrow {
+  margin: 24px 0 8px;
+  color: #02464f;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qp-system-card h1 {
+  margin: 0 0 12px;
+  color: #17171c;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 580;
+}
+
+.qp-system-card > p:not(.qp-system-code):not(.qp-system-eyebrow) {
+  margin: 0 auto;
+  max-width: 520px;
+  color: #62626b;
+  line-height: 1.7;
+}
+
+.qp-system-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.qp-system-actions a,
+.qp-system-actions button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #02464f;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #02464f;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.qp-system-actions a:hover,
+.qp-system-actions button:hover {
+  background: #02464f;
+  color: #ffffff;
+}
+
+.route-page-fallback__spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgba(2, 70, 79, 0.2);
+  border-top-color: #02464f;
+  border-radius: 50%;
+  animation: route-page-spin 0.75s linear infinite;
+}
+
+@keyframes route-page-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-page-fallback__spinner {
+    animation: none;
+  }
+}

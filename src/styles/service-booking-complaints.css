@@ -1,0 +1,13 @@
+.service-complaint-widget{display:block;margin-top:14px;font:inherit;color:#17171c}
+.service-complaint-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #fafafa;background:#fff;color:#02464f;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}
+.service-complaint-panel{margin:12px 0;padding:16px;border:1px solid #e5e7eb;border-radius:14px;background:#fff}
+.service-complaint-panel form{display:grid;gap:12px}
+.service-complaint-panel label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.service-complaint-panel input,.service-complaint-panel textarea{width:100%;max-width:100%;box-sizing:border-box;border:1px solid #62626b;border-radius:8px;padding:10px;color:#233;background:#fff;font:inherit}
+.service-complaint-panel form button{width:max-content;background:#fff;color:#02464f;border:1px solid #02464f;border-radius:8px;padding:10px 17px;cursor:pointer;font-weight:700}
+.service-complaint-panel form button:disabled{opacity:.5;cursor:not-allowed}
+.service-complaint-history{border-bottom:1px solid #e5e7eb;margin-bottom:12px;padding:0 0 12px;font-size:13px}
+.service-complaint-history strong{margin-right:10px}
+.service-complaint-history p{margin:6px 0;overflow-wrap:anywhere}
+.service-complaint-status{display:inline-block;color:#02464f;background:#e5e7eb;border-radius:12px;padding:3px 8px;font-size:12px;text-transform:capitalize}
+.service-complaint-message{display:flex;align-items:center;gap:8px;font-size:13px}

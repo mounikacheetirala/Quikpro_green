@@ -1,0 +1,18 @@
+# Dependencies and production output
+node_modules/
+dist/
+
+# Local verification and recovery artifacts
+.vite-verify/
+.recovery/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,275 @@
+.seller-registration-page {
+    --seller-bg: #02464f;
+    --seller-cream: #ffffff;
+    --seller-text: #17171c;
+    --seller-muted: #62626b;
+    --seller-yellow: #02464f;
+    --seller-lime: #02464f;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    position: relative;
+    background: #ffffff;
+    color: var(--seller-text);
+    font-family: Geist, Inter, "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    min-height: calc(100dvh - 72px);
+    padding: var(--qp-page-block) 0 56px;
+    background: var(--qp-page-background);
+  }
+  .seller-registration-page .dispatch-page-container {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-left: var(--qp-page-gutter);
+    padding-right: var(--qp-page-gutter);
+    background: transparent !important;
+  }
+  .seller-registration-page .dispatch-heading-react {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--qp-border);
+    border-left: 4px solid #02464f;
+    border-radius: var(--qp-card-radius);
+    background: #ffffff !important;
+    padding: var(--qp-card-padding);
+    box-shadow: var(--qp-shadow);
+  }
+  .seller-registration-page .dispatch-heading-react h1 {
+    color: var(--seller-text) !important;
+    margin: 6px 0 8px;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .seller-registration-page .dispatch-heading-react p,
+  .seller-registration-page .dispatch-muted {
+    color: var(--seller-muted) !important;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .seller-registration-page .dispatch-eyebrow {
+    color: var(--seller-yellow) !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .seller-registration-page .dispatch-card {
+    color: var(--seller-text) !important;
+    background: #ffffff !important;
+    border-color: var(--qp-border) !important;
+    box-shadow: var(--qp-shadow) !important;
+    border: 1px solid var(--qp-border);
+    border-radius: var(--qp-card-radius);
+    padding: var(--qp-card-padding);
+  }
+  .seller-registration-page .dispatch-registration-form {
+    display: grid;
+    gap: 20px;
+  }
+  .seller-registration-page .dispatch-registration-form > section:first-child {
+    display: grid;
+    gap: 16px;
+  }
+  .seller-registration-page .dispatch-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .seller-registration-page .dispatch-card p { margin: 0; line-height: 1.6; }
+  .seller-registration-page .dispatch-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (min-width: 1440px) {
+    .seller-registration-page .dispatch-form-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .seller-registration-page .dispatch-form-grid label,
+  .seller-registration-page .dispatch-registration-form > section label {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .seller-registration-page .dispatch-span-two { grid-column: 1 / -1; }
+  .seller-registration-page .dispatch-card h2,
+  .seller-registration-page .dispatch-card label,
+  .seller-registration-page .dispatch-registration-form label {
+    color: var(--seller-text) !important;
+  }
+  .seller-registration-page .dispatch-card input,
+  .seller-registration-page .dispatch-card select,
+  .seller-registration-page .dispatch-card textarea,
+  .seller-registration-page .dispatch-registration-form input,
+  .seller-registration-page .dispatch-registration-form select,
+  .seller-registration-page .dispatch-registration-form textarea,
+  .seller-registration-page .dispatch-location-actions input {
+    color: var(--seller-text) !important;
+    background: #ffffff !important;
+    border-color: var(--qp-border) !important;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--qp-control-height);
+    border: 1px solid var(--qp-border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font: inherit;
+    outline: none;
+  }
+  .seller-registration-page textarea { resize: vertical; }
+  .seller-registration-page .dispatch-card input:focus,
+  .seller-registration-page .dispatch-card select:focus,
+  .seller-registration-page .dispatch-card textarea:focus,
+  .seller-registration-page .dispatch-registration-form input:focus,
+  .seller-registration-page .dispatch-registration-form textarea:focus,
+  .seller-registration-page .dispatch-location-actions input:focus {
+    border-color: var(--seller-lime) !important;
+    box-shadow: 0 0 0 3px var(--qp-focus) !important;
+  }
+  .seller-registration-page .dispatch-card input[readonly],
+  .seller-registration-page .dispatch-registration-form input[readonly] {
+    background: #fafafa !important;
+    color: var(--seller-text) !important;
+  }
+  .seller-registration-page .dispatch-button.primary {
+    color: #02464f !important;
+    background: #ffffff;
+    border-color: #02464f !important;
+  }
+  .seller-registration-page .dispatch-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #02464f;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .seller-registration-page .dispatch-button.full { width: 100%; }
+  .seller-registration-page .dispatch-button:disabled { cursor: wait; opacity: 0.58; }
+  .seller-registration-page .dispatch-button.primary:hover:not(:disabled) {
+    background: #fafafa;
+  }
+  .seller-registration-page .dispatch-button.secondary {
+    color: #02464f !important;
+    background: #ffffff !important;
+    border-color: #02464f !important;
+  }
+  .seller-registration-page .dispatch-button.secondary:hover:not(:disabled) {
+    background: #fafafa !important;
+  }
+  .seller-registration-page .dispatch-suggestion-list {
+    background: var(--seller-cream) !important;
+    border-color: rgba(2, 70, 79, 0.2) !important;
+  }
+  .seller-registration-page .dispatch-location-actions {
+    display: grid;
+    grid-template-columns: auto minmax(260px, 1fr) auto;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .seller-registration-page details.dispatch-card > summary {
+    color: var(--seller-text);
+    font-weight: 600 !important;
+  }
+  .seller-registration-page details.dispatch-card[open] > summary { margin-bottom: 16px; }
+  .seller-registration-page .dispatch-notice {
+    margin: 14px 0;
+    border: 1px solid var(--qp-border);
+    border-radius: 9px;
+    background: #fafafa;
+    padding: 12px 14px;
+    color: var(--seller-text);
+    line-height: 1.5;
+  }
+  .seller-registration-page .dispatch-suggestion-list button {
+    color: var(--seller-text) !important;
+    background: transparent !important;
+    border-color: rgba(2, 70, 79, 0.12) !important;
+  }
+  .seller-registration-page .dispatch-suggestion-list button:hover {
+    background: rgba(229, 231, 235, 0.18) !important;
+  }
+  .seller-registration-page .seller-reg-links {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .seller-registration-page .seller-reg-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 7px 18px;
+    border: 1px solid var(--qp-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--seller-text) !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .seller-registration-page .seller-reg-links a:hover {
+    background: #fafafa;
+    border-color: #02464f;
+  }
+
+
+  /* ── Mobile overrides ── */
+  @media (max-width: 640px) {
+    .seller-registration-page {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .seller-registration-page .dispatch-page-container {
+      width: 100%;
+      max-width: 100%;
+      padding-left: var(--qp-page-gutter);
+      padding-right: var(--qp-page-gutter);
+    }
+    .seller-registration-page .dispatch-heading-react {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .seller-registration-page .dispatch-heading-react > a,
+    .seller-registration-page .dispatch-heading-react > .dispatch-button {
+      width: 100%;
+      justify-content: center;
+    }
+    .seller-registration-page .dispatch-form-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .seller-registration-page .dispatch-location-actions {
+      grid-template-columns: 1fr !important;
+    }
+    .seller-registration-page .dispatch-span-two {
+      grid-column: 1 !important;
+    }
+    .seller-registration-page .seller-reg-links {
+      flex-direction: column;
+    }
+    .seller-registration-page .seller-reg-links a {
+      width: 100%;
+      justify-content: center;
+    }
+  }

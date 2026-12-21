@@ -1,0 +1,983 @@
+.uc-customer-bookings {
+    min-height: 100vh;
+    background: var(--qp-page-background);
+    color: #17171c
+}
+
+.uc-my-bookings-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.uc-my-bookings-nav a {
+    color: #02464f;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.uc-my-bookings-nav a:hover {
+    text-decoration: underline
+}
+
+.uc-my-bookings-nav .qp-sign-out-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid rgba(2, 70, 79, .42);
+    border-radius: 8px;
+    background: transparent;
+    padding: 8px 11px;
+    color: #02464f;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer
+}
+
+.uc-my-bookings-nav .qp-sign-out-button:hover {
+    background: rgba(2, 70, 79, .08);
+    border-color: #02464f
+}
+
+.uc-my-bookings-nav .qp-sign-out-button:disabled {
+    opacity: .65;
+    cursor: wait
+}
+
+.uc-booking-page-content {
+    max-width: none;
+    padding-top: var(--qp-page-block);
+    padding-bottom: 48px;
+    font-size: 16px
+}
+
+.uc-booking-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: var(--qp-card-padding);
+    border: 1px solid var(--qp-border-strong);
+    border-left: 4px solid #02464f;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--qp-shadow-raised)
+}
+
+.uc-booking-heading .uc-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #02464f;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em
+}
+
+.uc-booking-heading h1 {
+    color: #17171c;
+    font-size: clamp(1.75rem, 2.2vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    margin: 12px 0
+}
+
+.uc-booking-heading p {
+    color: #62626b;
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.6
+}
+
+.uc-booking-refresh {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    padding: 11px 16px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap
+}
+
+.uc-booking-refresh:hover {
+    border-color: #02464f
+}
+
+.uc-booking-refresh:disabled {
+    opacity: .5
+}
+
+.uc-spinning {
+    animation: ucspin .9s linear infinite
+}
+
+@keyframes ucspin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.uc-booking-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 23px
+}
+
+.uc-booking-filter-row button {
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    padding: 10px 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: #02464f;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    font-size: 13px
+}
+
+.uc-booking-filter-row button.active {
+    color: #02464f;
+    background: #e5e7eb;
+    border-color: #e5e7eb
+}
+
+.uc-booking-filter-row button span {
+    border-radius: 7px;
+    padding: 2px 7px;
+    background: #e5e7eb;
+    font-size: 12px
+}
+
+.uc-booking-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+    gap: 18px
+}
+
+.uc-booking-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: var(--qp-card-padding);
+    box-shadow: var(--qp-shadow)
+}
+
+.uc-booking-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 19px
+}
+
+.uc-booking-reference {
+    color: #02464f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em
+}
+
+.uc-booking-card h2 {
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.25;
+    margin: 9px 0;
+    color: #17171c
+}
+
+.uc-booking-created {
+    color: #62626b;
+    font-size: 12px
+}
+
+.uc-booking-status {
+    border-radius: 20px;
+    padding: 7px 11px;
+    background: #fafafa;
+    color: #02464f;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap
+}
+
+.uc-booking-status.status-accepted,
+.uc-booking-status.status-on_the_way,
+.uc-booking-status.status-arrived,
+.uc-booking-status.status-in_progress {
+    color: #02464f;
+    background: #e5e7eb
+}
+
+.uc-booking-status.status-completed {
+    color: #02464f;
+    background: #fafafa
+}
+
+.uc-booking-status.status-cancelled,
+.uc-booking-status.status-declined {
+    color: #02464f;
+    background: #e5e7eb
+}
+
+.uc-booking-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 21px 25px;
+    padding: 24px 0
+}
+
+.uc-booking-info-grid>div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0
+}
+
+.uc-booking-info-grid svg {
+    color: #02464f;
+    flex-shrink: 0;
+    margin-top: 2px
+}
+
+.uc-booking-info-grid span {
+    display: block;
+    min-width: 0
+}
+
+.uc-booking-info-grid small {
+    display: block;
+    color: #62626b;
+    font-size: 11px;
+    margin-bottom: 5px
+}
+
+.uc-booking-info-grid strong {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    overflow-wrap: anywhere
+}
+
+.uc-booking-info-grid em {
+    font-size: 11px;
+    font-style: normal;
+    color: #02464f
+}
+
+.uc-booking-fee-note {
+    border-radius: 9px;
+    background: #fafafa;
+    padding: 10px 13px;
+    color: #02464f;
+    font-size: 12px;
+    margin-bottom: 19px
+}
+
+.uc-booking-progress {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 12px 0 23px
+}
+
+.uc-booking-progress>span {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 24px
+}
+
+.uc-booking-progress>span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #e5e7eb
+}
+
+.uc-booking-progress>span.reached::before {
+    background: #02464f
+}
+
+.uc-booking-progress>span>span {
+    z-index: 1;
+    background: #e5e7eb;
+    border: 2px solid #fff;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%
+}
+
+.uc-booking-progress>span.reached>span {
+    background: #02464f
+}
+
+.uc-booking-progress>span:last-child {
+    flex: 0 0 20px
+}
+
+.uc-booking-progress small {
+    position: absolute;
+    left: 0;
+    top: 23px;
+    min-width: 130px;
+    font-size: 11px;
+    color: #02464f;
+    font-weight: 750
+}
+
+.uc-booking-interrupted {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: #02464f;
+    font-size: 12px;
+    margin: 8px 0 18px
+}
+
+.uc-booking-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px
+}
+
+.uc-booking-card-footer button,
+.uc-booking-card-footer a {
+    border: 0;
+    background: transparent;
+    color: #02464f;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0
+}
+
+.uc-booking-card-footer button:hover,
+.uc-booking-card-footer a:hover {
+    text-decoration: underline
+}
+
+.uc-booking-history {
+    margin: 17px 0 0;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 20px;
+    display: grid;
+    gap: 15px
+}
+
+.uc-booking-history>div {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px
+}
+
+.uc-history-dot {
+    height: 9px;
+    width: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: #02464f;
+    margin-top: 5px
+}
+
+.uc-booking-history strong {
+    display: block;
+    text-transform: capitalize;
+    font-size: 13px
+}
+
+.uc-booking-history small {
+    font-size: 11px;
+    color: #02464f
+}
+
+.uc-booking-history p {
+    font-size: 12px;
+    color: #17171c;
+    margin: 6px 0 0
+}
+
+.uc-booking-pending {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #02464f;
+    background: #fafafa;
+    border-radius: 9px;
+    font-size: 12px;
+    padding: 11px 14px
+}
+
+.uc-booking-time-change {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+    margin-top: 18px
+}
+
+.uc-booking-time-change summary {
+    font-size: 13px;
+    color: #02464f;
+    font-weight: 750;
+    cursor: pointer
+}
+
+.uc-booking-time-fields {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr auto;
+    align-items: end;
+    gap: 13px;
+    margin: 16px 0 9px
+}
+
+.uc-booking-time-fields label {
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #17171c
+}
+
+.uc-booking-time-fields input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--qp-control-height);
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    border-radius: 9px;
+    padding: 10px;
+    font: inherit;
+    font-size: 14px
+}
+
+.uc-booking-time-fields button {
+    background: #fff;
+    color: #02464f;
+    border: 1px solid #02464f;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 15px;
+    cursor: pointer
+}
+
+.uc-booking-time-fields button:disabled {
+    opacity: .5;
+    cursor: not-allowed
+}
+
+.uc-booking-time-change>small {
+    display: block;
+    color: #62626b;
+    font-size: 11px
+}
+
+.uc-booking-state {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 65px 25px;
+    background: #fff;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin-top: 25px
+}
+
+.uc-booking-state>svg {
+    color: #02464f
+}
+
+.uc-booking-state h2 {
+    font-size: 21px;
+    margin: 4px 0
+}
+
+.uc-booking-state p {
+    color: #62626b;
+    font-size: 13px;
+    margin: 0 0 11px
+}
+
+.uc-booking-state .uc-primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    width: auto
+}
+
+.uc-booking-state-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.uc-secondary-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid #02464f;
+    border-radius: 10px;
+    background: #fff;
+    color: #02464f;
+    font-weight: 650;
+    text-decoration: none
+}
+
+.uc-secondary-button:hover {
+    background: #02464f;
+    color: #fff
+}
+
+@media(max-width:720px) {
+    .uc-booking-page-content {
+        padding-top: 20px;
+        padding-bottom: 40px
+    }
+
+    .uc-booking-card {
+        padding: 19px
+    }
+
+    .uc-booking-info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px
+    }
+
+    .uc-booking-card-head {
+        flex-direction: column
+    }
+
+    .uc-booking-time-fields {
+        grid-template-columns: 1fr
+    }
+
+    .uc-my-bookings-nav {
+        gap: 9px
+    }
+
+    .uc-my-bookings-nav a {
+        font-size: 11px
+    }
+
+    .uc-my-bookings-nav a:first-child {
+        display: none
+    }
+
+    .uc-my-bookings-nav .qp-sign-out-button {
+        padding: 7px 9px;
+        font-size: 11px
+    }
+
+    .uc-booking-heading {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .uc-booking-filter-row {
+        gap: 7px
+    }
+
+    .uc-booking-filter-row button {
+        font-size: 11px;
+        padding: 8px 10px
+    }
+}
+
+@media(max-width:840px) {
+    .uc-category-page .uc-detail-nav a:nth-child(2) {
+        display: inline-flex
+    }
+}
+
+
+
+
+
+/* Responsive layout: 721px to 1300px */
+@media (min-width: 721px) and (max-width: 1300px) {
+
+    .uc-customer-bookings {
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: clip;
+    }
+
+    .uc-booking-page-content {
+        width: 100%;
+        max-width: none;
+        padding-top: var(--qp-page-block);
+        padding-bottom: 45px;
+    }
+
+    .uc-my-bookings-nav {
+        gap: 16px;
+        margin-left: auto;
+        flex-shrink: 1;
+    }
+
+    .uc-my-bookings-nav a {
+        font-size: 12px;
+    }
+
+    .uc-my-bookings-nav .qp-sign-out-button {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .uc-booking-heading {
+        padding: 24px;
+        gap: 18px;
+    }
+
+    .uc-booking-heading h1 {
+        font-size: clamp(26px, 2.4vw, 32px);
+    }
+
+    .uc-booking-heading p {
+        font-size: 14px;
+    }
+
+    .uc-booking-filter-row {
+        gap: 9px;
+        margin: 24px 0 20px;
+    }
+
+    .uc-booking-filter-row button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .uc-booking-cards {
+        gap: 16px;
+    }
+
+    .uc-booking-card {
+        padding: 22px;
+    }
+
+    .uc-booking-card h2 {
+        font-size: 20px;
+    }
+
+    .uc-booking-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 20px;
+    }
+
+    .uc-booking-info-grid strong {
+        font-size: 13px;
+    }
+
+    .uc-booking-time-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+        gap: 10px;
+    }
+
+    .uc-booking-time-fields button {
+        white-space: nowrap;
+        padding: 11px 12px;
+    }
+
+    .uc-booking-progress small {
+        min-width: 110px;
+        font-size: 10px;
+    }
+
+    .uc-booking-history {
+        padding: 18px;
+    }
+}
+
+/* Narrow laptop and tablet adjustments */
+@media (min-width: 721px) and (max-width: 950px) {
+
+    .uc-booking-page-content {
+        padding-top: var(--qp-page-block);
+        padding-bottom: 40px;
+    }
+
+    .uc-booking-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .uc-booking-refresh {
+        align-self: flex-start;
+    }
+
+    .uc-booking-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .uc-booking-time-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .uc-booking-time-fields button {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .uc-my-bookings-nav {
+        gap: 10px;
+    }
+
+    .uc-my-bookings-nav a {
+        font-size: 11px;
+    }
+}
+
+
+
+
+
+/* =========================================================
+   MOBILE FIT FIXES (CSS only)
+   Header links no longer collide with the logo; they sit in a
+   scrollable row under it.
+========================================================= */
+@media (max-width: 760px) {
+  .uc-customer-bookings .uc-nav {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 8px var(--qp-edge) 8px;
+  }
+
+  .uc-customer-bookings .uc-nav .uc-brand {
+    flex: 0 0 auto;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 4px 0 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav a,
+  .uc-customer-bookings .uc-my-bookings-nav .qp-sign-out-button {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav a:first-child {
+    display: inline-flex;
+  }
+}
+
+.uc-booking-status.status-completed {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.uc-booking-status.status-cancelled,
+.uc-booking-status.status-closed,
+.uc-booking-status.status-rejected,
+.uc-booking-status.status-expired,
+.uc-booking-status.status-no_show,
+.uc-booking-status.status-failed {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.qgb-service-line.status-completed,
+.qgb-service-line.status-cancelled,
+.qgb-service-line.status-closed,
+.qgb-service-line.status-rejected,
+.qgb-service-line.status-expired,
+.qgb-service-line.status-no_show,
+.qgb-service-line.status-failed {
+  background: #ffffff !important;
+  border-color: transparent !important;
+}
+
+.qgb-order.status-completed {
+  background: #ffffff;
+  border-color: #e4dce8;
+}
+
+.qgb-order.status-cancelled {
+  background: #ffffff;
+  border-color: #e4dce8;
+}
+
+.qgb-order.status-completed .qgb-order-status,
+.qgb-order.status-completed .qgb-visit-status {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.qgb-order.status-cancelled .qgb-order-status,
+.qgb-order.status-cancelled .qgb-visit-status {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.qgb-order.status-completed .qgb-visit,
+.qgb-order.status-completed .qgb-visit-header,
+.qgb-order.status-completed .qgb-summary,
+.qgb-order.status-completed .qgb-summary > div,
+.qgb-order.status-completed .qgb-totals {
+  background: #ffffff !important;
+  border-color: #d6e9e8 !important;
+}
+
+.qgb-order.status-cancelled .qgb-visit,
+.qgb-order.status-cancelled .qgb-visit-header,
+.qgb-order.status-cancelled .qgb-summary,
+.qgb-order.status-cancelled .qgb-summary > div,
+.qgb-order.status-cancelled .qgb-totals {
+  background: #ffffff !important;
+  border-color: #d6e9e8 !important;
+}
+
+/* Bookings header: logo first, links in their own row on tablets too */
+@media (max-width: 950px) {
+  .uc-customer-bookings .uc-nav .uc-brand {
+    order: 1;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .uc-customer-bookings .uc-my-bookings-nav a:first-child {
+    display: inline-flex;
+  }
+}
+
+.uc-booking-status.status-completed {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.uc-booking-status.status-cancelled,
+.uc-booking-status.status-closed,
+.uc-booking-status.status-rejected,
+.uc-booking-status.status-expired,
+.uc-booking-status.status-no_show,
+.uc-booking-status.status-failed {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.qgb-service-line.status-completed,
+.qgb-service-line.status-cancelled,
+.qgb-service-line.status-closed,
+.qgb-service-line.status-rejected,
+.qgb-service-line.status-expired,
+.qgb-service-line.status-no_show,
+.qgb-service-line.status-failed {
+  background: #ffffff !important;
+  border-color: transparent !important;
+}
+
+.qgb-order.status-completed {
+  background: #ffffff;
+  border-color: #e4dce8;
+}
+
+.qgb-order.status-cancelled {
+  background: #ffffff;
+  border-color: #e4dce8;
+}
+
+.qgb-order.status-completed .qgb-order-status,
+.qgb-order.status-completed .qgb-visit-status {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.qgb-order.status-cancelled .qgb-order-status,
+.qgb-order.status-cancelled .qgb-visit-status {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.qgb-order.status-completed .qgb-visit,
+.qgb-order.status-completed .qgb-visit-header,
+.qgb-order.status-completed .qgb-summary,
+.qgb-order.status-completed .qgb-summary > div,
+.qgb-order.status-completed .qgb-totals {
+  background: #ffffff !important;
+  border-color: #d6e9e8 !important;
+}
+
+.qgb-order.status-cancelled .qgb-visit,
+.qgb-order.status-cancelled .qgb-visit-header,
+.qgb-order.status-cancelled .qgb-summary,
+.qgb-order.status-cancelled .qgb-summary > div,
+.qgb-order.status-cancelled .qgb-totals {
+  background: #ffffff !important;
+  border-color: #d6e9e8 !important;
+}

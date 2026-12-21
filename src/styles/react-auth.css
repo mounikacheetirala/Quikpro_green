@@ -1,0 +1,2234 @@
+/* =========================================================
+   QuikPro Login / OTP + Aligned Sticky Header
+   Responsive desktop, tablet, and mobile styles
+   ========================================================= */
+
+/* QuikPro uses solid surfaces only; legacy auth artwork may not introduce gradients. */
+.react-auth-shell,
+.react-auth-shell *,
+.react-auth-shell *::before,
+.react-auth-shell *::after {
+  background-image: none !important;
+}
+
+body:has(.react-auth-shell),
+#root:has(.react-auth-shell),
+.react-auth-shell {
+  background-color: #02464f !important;
+}
+
+:root {
+  --auth-green: #02464f;
+  --auth-green-dark: #02464f;
+  --auth-green-soft: #e5e7eb;
+  --auth-title: #ffffff;
+  --auth-text: #fafafa;
+  --auth-muted: #e5e7eb;
+  --auth-border: #02464f;
+  --auth-accent: #fafafa;
+  --auth-success: #e5e7eb;
+  --auth-white: #ffffff;
+  --auth-header-height: 76px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+}
+
+body:has(.react-auth-shell),
+#root:has(.react-auth-shell) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: rgba(2, 70, 79, .68);
+}
+
+.react-auth-shell,
+.react-auth-shell * {
+  box-sizing: border-box;
+}
+
+.react-auth-shell {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - var(--auth-header-height));
+  min-height: calc(100svh - var(--auth-header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: clip;
+  padding: clamp(24px, 4vw, 48px) 0;
+  background: rgba(2, 70, 79, .68);
+  color: var(--auth-title);
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+.react-auth-container {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--qp-edge);
+  box-sizing: border-box;
+}
+
+.react-auth-shell > .react-auth-card {
+  width: min(520px, calc(100% - 36px));
+  min-height: 220px;
+  margin: auto;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 24px;
+  background: rgba(2, 70, 79, 0.96);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+/* ---------------- Desktop split layout ---------------- */
+
+.react-auth-split-layout {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100svh - var(--auth-header-height) - 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+
+.react-auth-form-column,
+.react-auth-image-column {
+  min-width: 0;
+}
+
+.react-auth-form-column {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.react-auth-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.react-auth-content {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.react-auth-image-column {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.react-auth-image-container {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.react-auth-side-image {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  max-height: min(680px, calc(100svh - 160px));
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.react-auth-mobile-image {
+  display: none;
+}
+
+/* ---------------- Typography and branding ---------------- */
+
+.react-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  color: var(--auth-title);
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.react-auth-brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #02464f;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(2, 70, 79, 0.24);
+}
+
+.react-auth-eyebrow {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 14px;
+  color: var(--auth-accent);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.react-auth-logo {
+  width: clamp(190px, 22vw, 330px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 0 18px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.react-auth-otp-logo {
+  width: clamp(165px, 18vw, 270px);
+  margin-bottom: 20px;
+}
+
+.react-auth-otp-content > .react-auth-eyebrow {
+  margin-bottom: 12px;
+}
+
+.react-auth-content h1,
+.react-auth-content h3 {
+  width: 100%;
+  margin: 0;
+  color: var(--auth-title);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.react-auth-content h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.react-auth-content h3 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.6px;
+}
+
+.react-auth-content p {
+  width: 100%;
+  max-width: 650px;
+  margin: 14px 0 0;
+  color: var(--auth-text);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.react-auth-content strong {
+  color: var(--auth-title);
+}
+
+/* ---------------- Form controls ---------------- */
+
+.react-auth-field {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  color: var(--auth-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.react-auth-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1px solid rgba(2, 70, 79, 0.2);
+  border-radius: 16px;
+  outline: none;
+  background: #ffffff;
+  color: #17171c;
+  font: inherit;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  box-shadow: inset 0 1px 3px rgba(2, 70, 79, 0.05);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.react-auth-field input::placeholder {
+  color: #02464f;
+}
+
+.react-auth-field input:focus {
+  border-color: #02464f;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(2, 70, 79, 0.12);
+  transform: translateY(-1px);
+}
+
+.react-auth-otp-field input {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 850;
+  letter-spacing: 0.4em;
+  padding-left: calc(18px + 0.4em);
+}
+
+.react-auth-primary-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 22px;
+  padding: 13px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fafafa;
+  border-radius: 16px;
+  background: #fafafa;
+  color: #02464f;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.react-auth-primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #fafafa;
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.3),
+    0 0 0 3px rgba(255, 255, 255, 0.14);
+}
+
+.react-auth-primary-button:focus-visible,
+.react-auth-text-button:focus-visible,
+.react-auth-register-links a:focus-visible,
+.otp-anim-input:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.42);
+  outline-offset: 3px;
+}
+
+.react-auth-primary-button:disabled,
+.react-auth-text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+}
+
+/* ---------------- Registration links ---------------- */
+
+.react-auth-register-links {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.react-auth-register-links a {
+  position: relative;
+  min-width: 0;
+  min-height: 48px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--auth-title);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.react-auth-register-links a:nth-child(1) {
+  border-color: #fafafa;
+  background: #02464f;
+  color: #ffffff;
+}
+
+.react-auth-register-links a:nth-child(2) {
+  border-color: #e5e7eb;
+  background: #02464f;
+  color: #ffffff;
+}
+
+.react-auth-register-links a:nth-child(3) {
+  border-color: #e5e7eb;
+  background: #02464f;
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .react-auth-register-links a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+  }
+
+  .react-auth-register-links a:nth-child(1):hover {
+    border-color: #fafafa;
+    background: #fafafa;
+    color: #02464f;
+  }
+
+  .react-auth-register-links a:nth-child(2):hover {
+    border-color: #fafafa;
+    background: #fafafa;
+    color: #02464f;
+  }
+
+  .react-auth-register-links a:nth-child(3):hover {
+    border-color: #fafafa;
+    background: #fafafa;
+    color: #02464f;
+  }
+}
+
+/* ---------------- Secondary actions and notices ---------------- */
+
+.react-auth-secondary-actions {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+
+.react-auth-text-button {
+  min-height: 40px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--auth-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.react-auth-text-button:hover:not(:disabled) {
+  color: #fafafa;
+  text-decoration: underline;
+}
+
+.react-auth-attempts {
+  width: 100%;
+  display: block;
+  margin: 0 0 4px;
+  color: var(--auth-muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.react-auth-notice {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 13px 15px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.react-auth-notice.success {
+  border-color: #fafafa;
+  background: #e5e7eb;
+  color: #02464f;
+}
+
+.react-auth-notice.error {
+  border-color: #e5e7eb;
+  background: #e5e7eb;
+  color: #02464f;
+}
+
+.react-auth-notice.info {
+  border-color: #fafafa;
+  background: #e5e7eb;
+  color: #02464f;
+}
+
+/* ---------------- OTP animation inputs ---------------- */
+
+.otp-anim-inputs {
+  --otp-size: clamp(48px, 5vw, 62px);
+  --otp-gap: clamp(8px, 1vw, 13px);
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--otp-size) + 18px);
+  margin: 24px 0 20px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: var(--otp-gap);
+  overflow: visible;
+}
+
+.otp-anim-inputs.is-complete {
+  min-height: 140px;
+}
+
+.otp-verified-card {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(100%, 360px);
+  min-height: 96px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 18px 22px;
+  color: #17171c;
+  box-shadow: 0 16px 36px rgba(2, 70, 79, 0.14);
+  text-align: left;
+  pointer-events: none;
+}
+
+.otp-verified-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: #02464f;
+  color: #ffffff;
+}
+
+.otp-verified-icon svg {
+  width: 38px;
+  height: 38px;
+}
+
+.otp-verified-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.otp-verified-copy strong {
+  color: #17171c;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.otp-verified-copy small {
+  color: #5f626b;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.otp-verified-sweep {
+  display: none;
+}
+
+.otp-anim-wrapper {
+  position: relative;
+  width: var(--otp-size);
+  height: var(--otp-size);
+  min-width: var(--otp-size);
+  flex: 0 0 var(--otp-size);
+  overflow: hidden;
+  border: 2px solid #17171c;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(2, 70, 79, 0.1);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.otp-anim-wrapper:hover {
+  border-color: var(--auth-green);
+}
+
+.otp-anim-wrapper:focus-within {
+  z-index: 10;
+  border-color: var(--auth-green);
+  box-shadow:
+    0 0 0 4px rgba(2, 70, 79, 0.14),
+    0 10px 24px rgba(2, 70, 79, 0.14);
+}
+
+.otp-anim-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  z-index: 0;
+  opacity: 0;
+  background: rgba(2, 70, 79, .68);
+  pointer-events: none;
+}
+
+.otp-anim-inputs.is-complete .otp-anim-wrapper::before {
+  opacity: 1;
+  animation: otp-border-spin 1s linear 2;
+}
+
+.otp-anim-input {
+  position: absolute;
+  inset: 3px;
+  z-index: 2;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  outline: 0;
+  background: #ffffff;
+  color: #17171c;
+  -webkit-text-fill-color: currentColor;
+  caret-color: var(--auth-green);
+  font-family: Arial, sans-serif;
+  font-size: clamp(21px, 2.5vw, 28px);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.otp-anim-final-tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 30;
+  width: 40px;
+  height: 40px;
+  display: block;
+  overflow: visible;
+  color: #000000;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
+.otp-anim-final-tick path {
+  vector-effect: non-scaling-stroke;
+}
+
+.otp-anim-inputs.is-complete .otp-anim-final-box {
+  border-color: var(--auth-green);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 5px rgba(2, 70, 79, 0.13),
+    0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+.otp-anim-inputs.is-complete .otp-anim-final-box .otp-anim-input {
+  background: transparent;
+  caret-color: transparent;
+}
+
+.otp-anim-inputs > svg {
+  width: min(320px, calc(100vw - 40px)) !important;
+  height: min(320px, calc(100vw - 40px)) !important;
+  max-width: 320px;
+  max-height: 320px;
+}
+
+.otp-anim-inputs > svg circle {
+  stroke: var(--auth-accent);
+}
+
+.otp-anim-inputs::before,
+.otp-anim-inputs.is-complete::before {
+  content: none;
+}
+
+.otp-anim-footer {
+  position: relative;
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.otp-anim-success-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--auth-success);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+@keyframes otp-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes otp-success-pulse {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 991px) {
+  :root {
+    --auth-header-height: 55px;
+  }
+
+  .react-auth-shell {
+    align-items: flex-start;
+    padding: 28px 0 42px;
+  }
+
+  .react-auth-split-layout {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .react-auth-form-column {
+    justify-content: center;
+  }
+
+  .react-auth-card {
+    max-width: 680px;
+  }
+
+  .react-auth-content {
+    max-width: 620px;
+  }
+
+  .react-auth-image-column {
+    display: none;
+  }
+
+  .react-auth-mobile-image {
+    width: 100%;
+    min-height: clamp(170px, 32vw, 245px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    margin: 8px 0 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .react-auth-mobile-image .react-auth-side-image {
+    width: min(100%, 520px);
+    height: auto;
+    max-width: 520px;
+    max-height: 245px;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media (max-width: 768px) {
+  :root {
+    --auth-header-height: 55px;
+  }
+
+  .react-auth-shell,
+  .react-auth-login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: center;
+    padding: 18px 0;
+  }
+
+
+  .react-auth-form-column,
+  .react-auth-card,
+  .react-auth-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .react-auth-logo {
+    width: min(240px, 72vw);
+    margin-bottom: 14px;
+  }
+
+  .react-auth-otp-logo {
+    width: min(205px, 62vw);
+    margin-bottom: 16px;
+  }
+
+  .react-auth-mobile-image {
+    min-height: clamp(165px, 48vw, 215px);
+    margin: 6px 0 16px;
+  }
+
+  .react-auth-mobile-image .react-auth-side-image {
+    width: 100%;
+    max-width: 460px;
+    max-height: 215px;
+  }
+
+  .react-auth-content h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+  }
+
+  .react-auth-content h3 {
+    font-size: clamp(28px, 7.4vw, 34px);
+    line-height: 1.12;
+  }
+
+  .react-auth-content p {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+
+  .react-auth-field {
+    margin-top: 22px;
+    font-size: 15px;
+  }
+
+  .react-auth-field input,
+  .react-auth-primary-button {
+    min-height: 52px;
+    border-radius: 14px;
+  }
+
+  .react-auth-primary-button {
+    margin-top: 20px;
+    font-size: 15px;
+  }
+
+  .react-auth-email-content {
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .react-auth-email-content .react-auth-logo {
+    align-self: flex-start;
+    margin-left: 0;
+    margin-right: 0;
+    object-position: left center;
+  }
+
+  .react-auth-email-content h1,
+  .react-auth-email-content h3,
+  .react-auth-email-content p,
+  .react-auth-email-content .react-auth-eyebrow,
+  .react-auth-email-content .react-auth-field,
+  .react-auth-email-content .react-auth-field > span {
+    text-align: left;
+  }
+
+  .react-auth-email-content .react-auth-eyebrow {
+    align-self: flex-start;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .react-auth-register-links {
+    grid-template-columns: 1fr !important;
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .react-auth-register-links a {
+    min-height: 48px;
+    justify-content: center;
+    padding: 8px 4px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .react-auth-otp-content h1,
+  .react-auth-otp-content h3,
+  .react-auth-otp-content p,
+  .react-auth-otp-content .react-auth-eyebrow,
+  .react-auth-otp-content .react-auth-field {
+    text-align: left;
+  }
+
+  .react-auth-secondary-actions {
+    gap: 8px 20px;
+  }
+
+  .otp-anim-inputs {
+    --otp-size: clamp(37px, calc((100vw - 96px) / 6), 50px);
+    --otp-gap: clamp(5px, 1.5vw, 8px);
+
+    margin: 20px 0 18px;
+    padding: 6px 0;
+  }
+
+  .otp-anim-inputs.is-complete {
+    min-height: 140px;
+  }
+
+  .otp-anim-wrapper {
+    border-radius: 11px;
+  }
+
+  .otp-anim-input {
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 7px;
+    font-size: clamp(17px, 5vw, 22px);
+  }
+
+  .otp-anim-inputs > svg {
+    width: min(280px, calc(100vw - 28px)) !important;
+    height: min(280px, calc(100vw - 28px)) !important;
+  }
+
+  .otp-anim-inputs::before {
+    width: 190px;
+    height: 190px;
+  }
+
+  .otp-anim-final-tick {
+    width: 34px;
+    height: 34px;
+  }
+
+  .react-auth-attempts {
+    margin: 0 0 4px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .otp-anim-final-tick {
+    width: 31px;
+    height: 31px;
+  }
+
+  .react-auth-shell,
+  .react-auth-login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: center;
+    padding: 14px 0;
+  }
+
+
+  .react-auth-mobile-image {
+    min-height: 158px;
+    margin: 4px 0 14px;
+    padding: 0;
+  }
+
+  .react-auth-mobile-image .react-auth-side-image {
+    width: 100%;
+    max-width: 430px;
+    max-height: 198px;
+  }
+
+  .react-auth-register-links {
+    gap: 5px;
+  }
+
+  .react-auth-register-links a {
+    min-height: 46px;
+    padding: 7px 3px;
+    border-radius: 12px;
+    font-size: 10.5px;
+  }
+
+  .react-auth-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .react-auth-otp-logo {
+    width: min(185px, 64vw);
+    margin-bottom: 14px;
+  }
+
+  .react-auth-content h1,
+  .react-auth-content h3 {
+    font-size: 28px;
+  }
+
+  .react-auth-content p {
+    font-size: 14px;
+  }
+
+  .react-auth-field input,
+  .react-auth-primary-button {
+    min-height: 50px;
+  }
+
+  .otp-anim-inputs {
+    --otp-size: clamp(34px, calc((100vw - 70px) / 6), 44px);
+    --otp-gap: 5px;
+  }
+
+  .otp-anim-inputs.is-complete {
+    min-height: 128px;
+  }
+}
+
+@media (max-width: 350px) {
+
+  .react-auth-register-links {
+    gap: 4px;
+  }
+
+  .react-auth-register-links a {
+    min-height: 44px;
+    padding: 6px 2px;
+    font-size: 9.5px;
+  }
+
+  .otp-anim-inputs {
+    --otp-size: clamp(32px, calc((100vw - 58px) / 6), 40px);
+    --otp-gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-auth-field input,
+  .react-auth-primary-button,
+  .react-auth-register-links a,
+  .otp-anim-wrapper {
+    transition: none;
+  }
+
+  .otp-anim-inputs.is-complete .otp-anim-wrapper::before,
+  .otp-anim-inputs.is-complete::before {
+    animation: none;
+  }
+}
+
+.react-auth-email-content p,
+.react-auth-otp-content p,
+.react-auth-otp-content h1 {
+  max-width: 580px !important;
+}
+
+.react-auth-email-content .react-auth-field,
+.react-auth-email-content .react-auth-primary-button,
+.react-auth-email-content .react-auth-register-links,
+.react-auth-otp-content .react-auth-primary-button,
+.react-auth-otp-content .otp-anim-inputs,
+.react-auth-otp-content .react-auth-secondary-actions {
+  max-width: 580px !important;
+  width: 100% !important;
+}
+
+/* =========================================================
+   QuikPro login header (aligned to .uc-nav marketplace header)
+   ========================================================= */
+
+.qp-login-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 72px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--qp-edge);
+  box-sizing: border-box;
+  border-bottom: 0;
+  background: #02464f;
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(1, 58, 67, 0.28);
+  font-family: Geist, Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.qp-login-header-inner {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 72px;
+  min-height: 72px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.qp-login-brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-right: 0;
+}
+
+.qp-login-brand img {
+  display: block;
+  width: 154px;
+  height: 46px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.qp-login-nav {
+  position: static;
+  left: auto;
+  transform: none;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.5vw, 38px);
+}
+
+.qp-login-nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #02464f;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1;
+  padding: 12px 0;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.qp-login-nav a:hover,
+.qp-login-nav a:focus-visible {
+  color: #028d8a;
+}
+
+.qp-login-account {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 0;
+  border: 0;
+  border-left: 1px solid rgba(2, 70, 79, 0.38);
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  padding: 12px 0 12px 37px;
+  color: #02464f;
+  font-size: 14px;
+  font-weight: 560;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.qp-login-account:hover,
+.qp-login-account:focus-visible {
+  color: #028d8a;
+}
+
+body:has(.react-auth-login-page),
+#root:has(.react-auth-login-page) {
+  background: #ffffff !important;
+}
+
+.react-auth-login-page {
+  --auth-title: #17171c;
+  --auth-text: #62626b;
+  --auth-muted: #62626b;
+  --auth-accent: #02464f;
+  min-height: calc(100vh - 76px);
+  min-height: calc(100dvh - 76px);
+  padding: 0 !important;
+  overflow: hidden;
+  background: #ffffff !important;
+  color: #17171c;
+  font-family: Geist, Inter, "Segoe UI", sans-serif;
+}
+
+.react-auth-login-page .react-auth-container {
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  min-height: calc(100dvh - 76px);
+  padding-inline: var(--qp-edge);
+  display: flex;
+  align-items: center;
+}
+
+.react-auth-login-page .react-auth-split-layout {
+  width: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(380px, 0.88fr) minmax(440px, 1.12fr);
+  gap: clamp(28px, 4vw, 68px);
+}
+
+.react-auth-login-page .react-auth-form-column {
+  justify-content: flex-start;
+}
+
+.react-auth-login-page .react-auth-card {
+  width: min(100%, 560px);
+  background: transparent;
+  box-shadow: none;
+}
+
+.react-auth-login-page .react-auth-content {
+  max-width: 520px;
+}
+
+.react-auth-login-page .react-auth-eyebrow {
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(2, 70, 79, 0.08);
+  color: #02464f;
+  font-size: 13px;
+  font-weight: 580;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.react-auth-login-page .react-auth-content h1,
+.react-auth-login-page .react-auth-content h3 {
+  color: #17171c;
+  font-family: Geist, Inter, "Segoe UI", sans-serif;
+  font-weight: 640;
+  letter-spacing: -0.045em;
+}
+
+.react-auth-login-page .react-auth-content h1 {
+  max-width: 520px;
+  font-size: clamp(40px, 4.1vw, 62px);
+  line-height: 0.98;
+}
+
+.react-auth-login-page .react-auth-content p {
+  max-width: 500px !important;
+  margin-top: 20px;
+  color: #62626b;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.react-auth-login-page .react-auth-content strong {
+  color: #17171c;
+  font-weight: 620;
+}
+
+.react-auth-login-page .react-auth-field {
+  max-width: 500px !important;
+  margin-top: 28px;
+  gap: 9px;
+  color: #17171c;
+  font-size: 14px;
+  font-weight: 580;
+}
+
+.react-auth-login-page .react-auth-field input {
+  min-height: 54px;
+  padding: 13px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #17171c;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 440;
+  box-shadow: 0 8px 24px rgba(23, 23, 28, 0.05);
+}
+
+.react-auth-login-page .react-auth-field input::placeholder {
+  color: #62626b;
+}
+
+.react-auth-login-page .react-auth-primary-button {
+  max-width: 500px !important;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 13px 20px;
+  gap: 14px;
+  border: 1px solid #02464f;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #02464f;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 580;
+  box-shadow: none;
+}
+
+.react-auth-login-page .react-auth-primary-button:hover:not(:disabled) {
+  background: #fafafa;
+  color: #02464f;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(2, 70, 79, 0.18);
+}
+
+.react-auth-login-page .react-auth-register-links {
+  width: 100% !important;
+  max-width: 500px !important;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.react-auth-login-page .react-auth-register-links + .react-auth-register-links {
+  grid-template-columns: 1fr;
+}
+
+.react-auth-login-page .react-auth-register-links a {
+  min-height: 44px;
+  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(2, 70, 79, 0.24);
+  border-radius: 11px;
+  background: #ffffff;
+  color: #02464f;
+  font-size: 13px;
+  font-weight: 540;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.react-auth-login-page .react-auth-register-links a:hover {
+  border-color: #02464f;
+  background: #fafafa;
+  color: #02464f;
+}
+
+.react-auth-login-page .react-auth-image-column {
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
+.react-auth-login-page .react-auth-image-container {
+  position: relative;
+  width: 100%;
+  max-width: 680px !important;
+  height: 100%;
+  min-height: 500px;
+  justify-content: flex-end !important;
+}
+
+.react-auth-login-page .react-auth-side-image {
+  width: 100% !important;
+  max-width: 680px !important;
+  max-height: calc(100dvh - 88px) !important;
+  object-fit: contain;
+  object-position: right center !important;
+}
+
+.qp-login-service-icon {
+  position: absolute;
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(2, 70, 79, 0.13);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #02464f;
+  box-shadow: 0 12px 26px rgba(2, 70, 79, 0.14);
+}
+
+.qp-login-service-icon-cleaning {
+  left: 11%;
+  top: 21%;
+}
+
+.qp-login-service-icon-repair {
+  left: 5%;
+  top: 39%;
+}
+
+.qp-login-service-icon-plumbing {
+  left: 9%;
+  top: 57%;
+}
+
+.react-auth-login-page .react-auth-notice {
+  max-width: 500px;
+  border-color: rgba(2, 70, 79, 0.18);
+  background: #fafafa;
+  color: #02464f;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.react-auth-login-page .react-auth-logo {
+  filter: none;
+}
+
+.react-auth-login-page .react-auth-otp-logo {
+  width: min(190px, 48vw);
+  height: 52px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.react-auth-login-page .react-auth-otp-content .react-auth-logo {
+  filter: none;
+}
+
+.react-auth-login-page .otp-anim-wrapper {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.react-auth-login-page .react-auth-text-button,
+.react-auth-login-page .react-auth-attempts,
+.react-auth-login-page .otp-anim-success-text {
+  color: #02464f;
+  font-family: inherit;
+}
+
+.react-auth-authenticated-content .react-auth-primary-button {
+  width: min(100%, 260px) !important;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+@media (max-width: 1200px) {
+  .qp-login-brand {
+    margin-right: 28px;
+  }
+
+  .qp-login-brand img {
+    width: 140px;
+  }
+
+  .qp-login-nav {
+    gap: 18px;
+  }
+
+  .qp-login-nav a,
+  .qp-login-account {
+    font-size: 12px;
+  }
+
+  .qp-login-account {
+    padding-left: 20px;
+  }
+
+  .react-auth-login-page .react-auth-split-layout {
+    grid-template-columns: minmax(340px, 0.9fr) minmax(390px, 1.1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 920px) {
+  .qp-login-header,
+  .qp-login-header-inner {
+    height: 55px;
+    min-height: 55px;
+  }
+
+  .qp-login-header-inner {
+    padding: 0;
+  }
+
+  .qp-login-brand {
+    margin-right: auto;
+  }
+
+  .qp-login-nav {
+    display: none;
+  }
+
+  .qp-login-account {
+    border-left: 0;
+    padding-left: 0;
+    font-size: 0;
+  }
+
+  .react-auth-login-page {
+    overflow: visible;
+    min-height: calc(100dvh - 55px);
+  }
+
+  .react-auth-login-page .react-auth-container {
+    min-height: calc(100dvh - 55px);
+    padding: 36px var(--qp-edge) 48px;
+  }
+
+  .react-auth-login-page .react-auth-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .react-auth-login-page .react-auth-form-column {
+    justify-content: center;
+  }
+
+  .react-auth-login-page .react-auth-card,
+  .react-auth-login-page .react-auth-content {
+    max-width: 620px;
+  }
+
+  .react-auth-login-page .react-auth-image-column {
+    display: none;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image {
+    min-height: 0;
+    display: flex;
+    margin: 6px 0 22px;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image .react-auth-side-image {
+    width: min(100%, 500px) !important;
+    max-width: 500px !important;
+    max-height: 300px !important;
+    transform: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .qp-login-header,
+  .qp-login-header-inner {
+    height: 55px;
+    min-height: 55px;
+  }
+
+  .qp-login-header-inner {
+    padding: 0 12px;
+  }
+
+  .qp-login-brand img {
+    width: 128px;
+    height: 38px;
+  }
+
+  .react-auth-login-page {
+    min-height: calc(100dvh - 55px);
+  }
+
+  .react-auth-login-page .react-auth-container {
+    min-height: calc(100dvh - 55px);
+    padding: 26px var(--qp-edge) 36px;
+  }
+
+  .react-auth-login-page .react-auth-content h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .react-auth-login-page .react-auth-content p {
+    margin-top: 15px;
+    font-size: 15px;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image {
+    margin: 2px 0 18px;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image .react-auth-side-image {
+    max-height: 230px !important;
+  }
+
+  .react-auth-login-page .react-auth-register-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- Responsive Desktop side image alignment ---------------- */
+@media (min-width: 993px) {
+  .react-auth-form-column + .react-auth-image-column {
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  .react-auth-form-column + .react-auth-image-column .react-auth-image-container {
+    justify-content: flex-end !important;
+    max-width: 100% !important;
+  }
+  .react-auth-form-column + .react-auth-image-column .react-auth-side-image {
+    max-width: 100% !important;
+    width: 100% !important;
+    object-position: right center !important;
+    max-height: min(720px, calc(100svh - 140px)) !important;
+  }
+
+  .react-auth-image-column:first-child {
+    display: flex !important;
+    justify-content: flex-start !important;
+  }
+  .react-auth-image-column:first-child .react-auth-image-container {
+    justify-content: flex-start !important;
+    max-width: 100% !important;
+  }
+  .react-auth-image-column:first-child .react-auth-side-image {
+    max-width: 100% !important;
+    width: 100% !important;
+    object-position: left center !important;
+    max-height: min(720px, calc(100svh - 140px)) !important;
+  }
+}
+
+/* ---------------- Mobile form element width override ---------------- */
+@media (max-width: 768px) {
+  .react-auth-email-content p,
+  .react-auth-otp-content p,
+  .react-auth-otp-content h1,
+  .react-auth-email-content .react-auth-field,
+  .react-auth-email-content .react-auth-primary-button,
+  .react-auth-email-content .react-auth-register-links,
+  .react-auth-otp-content .react-auth-primary-button,
+  .react-auth-otp-content .otp-anim-inputs,
+  .react-auth-otp-content .react-auth-secondary-actions {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* Login page: remove the navbar, keep everything else as it was */
+.qp-login-header:has(+ .react-auth-login-page) {
+  display: none;
+}
+
+/* The navbar used to take 76px (55px on tablet/mobile), so let the page use the full height */
+.react-auth-login-page,
+.react-auth-login-page .react-auth-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 920px) {
+  .react-auth-login-page .react-auth-container {
+    min-height: 100dvh;
+  }
+}
+
+/* =====================================================================
+   LOGIN PAGE — image + icons: no extra space, aligned
+   ===================================================================== */
+
+/* Column: image sits flush to the right edge, vertically centred */
+.react-auth-login-page .react-auth-image-column {
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Container hugs the image (no min-height, no 100% height) */
+.react-auth-login-page .react-auth-image-container {
+  position: relative;
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  line-height: 0;
+}
+
+/* Image fills its own box; size is capped by the screen height */
+.react-auth-login-page .react-auth-side-image {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: calc(100dvh - 64px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain;
+  object-position: center !important;
+}
+
+/* Icons: one even column on the image's left edge */
+.react-auth-login-page .qp-login-service-icon {
+  position: absolute;
+  left: 18px;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(2, 70, 79, 0.13);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #02464f;
+  box-shadow: 0 10px 22px rgba(2, 70, 79, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.react-auth-login-page .qp-login-service-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* equal 20% steps down the image */
+.react-auth-login-page .qp-login-service-icon-cleaning { top: 22%; }
+.react-auth-login-page .qp-login-service-icon-repair   { top: 42%; }
+.react-auth-login-page .qp-login-service-icon-plumbing { top: 62%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .react-auth-login-page .qp-login-service-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px rgba(2, 70, 79, 0.2);
+  }
+}
+
+/* Large screens: slightly bigger icons */
+@media (min-width: 1500px) {
+  .react-auth-login-page .qp-login-service-icon {
+    width: 58px;
+    height: 58px;
+    left: 24px;
+  }
+  .react-auth-login-page .qp-login-service-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Mobile / tablet image (shown above the form): no extra gaps */
+@media (max-width: 920px) {
+  .react-auth-login-page .react-auth-mobile-image {
+    min-height: 0 !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    line-height: 0;
+    justify-content: center;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image .react-auth-side-image {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 240px !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    object-position: center !important;
+  }
+}/* =====================================================================
+   LOGIN PAGE — side spacing + nicer login form
+   ===================================================================== */
+
+/* 1) Left / right space aligned to global --qp-edge */
+.react-auth-login-page .react-auth-container {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-left: var(--qp-edge);
+  padding-right: var(--qp-edge);
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .react-auth-login-page .react-auth-form-column {
+    justify-content: center;
+  }
+  .react-auth-login-page .react-auth-image-column {
+    justify-content: center !important;
+  }
+}
+
+/* 2) Form card */
+.react-auth-login-page .react-auth-card {
+  width: min(100%, 540px);
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid #ece6f0;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow:
+    0 24px 60px rgba(2, 70, 79, 0.10),
+    0 4px 14px rgba(2, 70, 79, 0.05);
+  box-sizing: border-box;
+}
+
+.react-auth-login-page .react-auth-content {
+  width: 100%;
+  max-width: none;
+}
+
+/* 3) Typography inside the card */
+.react-auth-login-page .react-auth-content h1 {
+  max-width: none;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.react-auth-login-page .react-auth-content p {
+  max-width: none !important;
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.react-auth-login-page .react-auth-eyebrow {
+  margin-bottom: 14px;
+}
+
+/* 4) Fields and buttons fill the card evenly */
+.react-auth-login-page .react-auth-field {
+  max-width: none !important;
+  margin-top: 22px;
+}
+
+.react-auth-login-page .react-auth-field input {
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fafafa;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.react-auth-login-page .react-auth-field input:focus {
+  border-color: #02464f;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(2, 70, 79, 0.12);
+  transform: none;
+}
+
+.react-auth-login-page .react-auth-primary-button {
+  width: 100%;
+  max-width: none !important;
+  min-height: 56px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 14px;
+  background: #02464f;
+  color: #ffffff;
+  font-weight: 650;
+  box-shadow: 0 12px 26px rgba(2, 70, 79, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.react-auth-login-page .react-auth-primary-button:hover:not(:disabled) {
+  background: #4d0766;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(2, 70, 79, 0.34);
+}
+
+/* 5) Secondary links */
+.react-auth-login-page .react-auth-register-links {
+  max-width: none !important;
+  margin-top: 12px;
+  gap: 10px;
+}
+
+.react-auth-login-page .react-auth-register-links a {
+  min-height: 46px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.react-auth-login-page .react-auth-register-links a:hover {
+  border-color: #02464f;
+  background: #02464f;
+  color: #ffffff;
+}
+
+.react-auth-login-page .react-auth-notice {
+  max-width: none;
+  margin-bottom: 18px;
+  border-radius: 12px;
+}
+
+/* 6) OTP boxes stay centred inside the card */
+.react-auth-login-page .otp-anim-inputs {
+  max-width: none;
+  justify-content: center;
+}
+
+/* 7) Mobile card */
+@media (max-width: 620px) {
+  .react-auth-login-page .react-auth-card {
+    width: 100%;
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .react-auth-login-page .react-auth-register-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================================
+   LOGIN PAGE — image shadow + fluid sizing (screen size and zoom)
+   ===================================================================== */
+
+/* Image box: width follows the screen, never fixed pixels */
+.react-auth-login-page .react-auth-image-container {
+  width: clamp(300px, 42vw, 820px) !important;
+  max-width: 100% !important;
+  border-radius: clamp(16px, 1.6vw, 28px);
+  box-shadow:
+    0 28px 60px rgba(2, 70, 79, 0.20),
+    0 8px 20px rgba(2, 70, 79, 0.10);
+  overflow: hidden;              /* keeps the shadow and corners clean */
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .react-auth-login-page .react-auth-image-container:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 36px 74px rgba(2, 70, 79, 0.26),
+      0 10px 24px rgba(2, 70, 79, 0.12);
+  }
+}
+
+/* Image scales with its box (so it grows/shrinks on zoom and resize) */
+.react-auth-login-page .react-auth-side-image {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 88dvh !important;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center !important;
+}
+
+/* Icons scale together with the image */
+.react-auth-login-page .qp-login-service-icon {
+  left: clamp(10px, 1.4vw, 26px);
+  width: clamp(40px, 3.6vw, 62px);
+  height: clamp(40px, 3.6vw, 62px);
+  border-radius: clamp(10px, 1vw, 16px);
+}
+
+.react-auth-login-page .qp-login-service-icon svg {
+  width: clamp(18px, 1.7vw, 28px);
+  height: clamp(18px, 1.7vw, 28px);
+}
+
+/* Tablet / mobile image above the form */
+@media (max-width: 920px) {
+  .react-auth-login-page .react-auth-mobile-image {
+    width: 100%;
+    border-radius: clamp(14px, 3vw, 22px);
+    overflow: hidden;
+    box-shadow:
+      0 18px 40px rgba(2, 70, 79, 0.18),
+      0 6px 14px rgba(2, 70, 79, 0.08);
+  }
+
+  .react-auth-login-page .react-auth-mobile-image .react-auth-side-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: clamp(180px, 42vw, 320px) !important;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+}
+
+/* =====================================================================
+   LOGIN PAGE — transparent image: shadow follows the artwork (no box)
+   ===================================================================== */
+
+/* Remove the box, clipping and rectangular shadow from the container */
+.react-auth-login-page .react-auth-image-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+}
+
+.react-auth-login-page .react-auth-image-container:hover {
+  box-shadow: none !important;
+  transform: none;
+}
+
+/* Image: show the whole artwork, shadow traces its real outline */
+.react-auth-login-page .react-auth-side-image {
+  background: transparent !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  box-shadow: none !important;
+  filter:
+    drop-shadow(0 22px 28px rgba(2, 70, 79, 0.22))
+    drop-shadow(0 6px 10px rgba(2, 70, 79, 0.12));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .react-auth-login-page .react-auth-image-container:hover .react-auth-side-image {
+    transform: translateY(-4px);
+    filter:
+      drop-shadow(0 30px 36px rgba(2, 70, 79, 0.28))
+      drop-shadow(0 8px 12px rgba(2, 70, 79, 0.14));
+  }
+}
+
+/* Mobile / tablet image above the form: same, no box */
+@media (max-width: 920px) {
+  .react-auth-login-page .react-auth-mobile-image {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image .react-auth-side-image {
+    object-fit: contain !important;
+    border-radius: 0 !important;
+  }
+}/* =====================================================================
+   LOGIN PAGE — remove the white rectangle, icons next to the image
+   ===================================================================== */
+
+/* 1) Container hugs the image exactly (this is what pushed the icons away) */
+.react-auth-login-page .react-auth-image-container {
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.react-auth-login-page .react-auth-image-container:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* 2) Image: white background blends into the white page, no shadow box */
+.react-auth-login-page .react-auth-side-image,
+.react-auth-login-page .react-auth-mobile-image .react-auth-side-image {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: min(680px, calc(100dvh - 80px)) !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  mix-blend-mode: multiply;          /* white pixels become invisible on the white page */
+}
+
+.react-auth-login-page .react-auth-image-container:hover .react-auth-side-image {
+  transform: none !important;
+  filter: none !important;
+}
+
+/* 3) Icons: sit right on the image's left edge, evenly spaced */
+.react-auth-login-page .qp-login-service-icon {
+  left: -26px !important;
+  transform: none;
+}
+
+.react-auth-login-page .qp-login-service-icon-cleaning { top: 24% !important; }
+.react-auth-login-page .qp-login-service-icon-repair   { top: 44% !important; }
+.react-auth-login-page .qp-login-service-icon-plumbing { top: 64% !important; }
+
+/* 4) Mobile image above the form: no box either */
+@media (max-width: 920px) {
+  .react-auth-login-page .react-auth-mobile-image {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+}
+
+/* =========================================================
+   MOBILE FIT FIX (CSS only)
+   Keep the hero artwork from filling a whole phone screen so the
+   form is reachable without a long scroll.
+========================================================= */
+@media (max-width: 620px) {
+  .react-auth-login-page .react-auth-mobile-image .react-auth-side-image,
+  .react-auth-mobile-image .react-auth-side-image {
+    max-height: 210px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Service partner registration page layout alignment
+   ========================================================================== */
+.seller-registration-page .dispatch-page-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+.seller-registration-page .dispatch-heading-react {
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  border-radius: 16px;
+}
+
+.seller-registration-page .dispatch-card {
+  padding: 28px 32px;
+  border-radius: 16px;
+}
+
+.seller-registration-page button[type="submit"].dispatch-button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: #ff800e;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 128, 14, 0.28);
+}
+
+.seller-registration-page button[type="submit"].dispatch-button:hover:not(:disabled) {
+  background: #ff9124;
+}
+
+.qp-login-nav a,
+.qp-login-account {
+  color: #fff !important;
+}
+
+.qp-login-nav a:hover,
+.qp-login-nav a:focus-visible,
+.qp-login-account:hover,
+.qp-login-account:focus-visible {
+  color: #ffb21a !important;
+}
+
+.qp-login-account {
+  border-left-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.qp-login-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.qp-login-menu-toggle:hover {
+  border-color: #ff800e;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 900px) {
+  .qp-login-account {
+    display: none !important;
+  }
+
+  .qp-login-menu-toggle {
+    display: inline-flex;
+  }
+
+  .qp-login-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: #02464f;
+    padding: 8px 16px 14px;
+    box-shadow: 0 12px 28px rgba(1, 58, 67, 0.28);
+    z-index: 200;
+  }
+
+  .qp-login-nav.is-open {
+    display: flex;
+  }
+
+  .qp-login-nav.is-open a {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}

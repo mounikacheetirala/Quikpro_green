@@ -1,0 +1,71 @@
+/* Service gallery retains the existing ca-/uc- themes */
+.sa-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 16px 0
+}
+
+.sa-media-card {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.sa-media-card img,
+.sa-media-card video {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #e5e7eb
+}
+
+.sa-media-card small {
+    display: block;
+    word-break: break-word;
+    color: #17171c
+}
+
+.sa-media-card .ca-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px
+}
+
+.sa-public-media-gallery {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 9px 0;
+    max-width: 100%
+}
+
+.sa-public-media {
+    width: 145px;
+    min-width: 145px;
+    height: 110px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e5e7eb
+}
+
+.sa-public-media img,
+.sa-public-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+@media (max-width:650px) {
+    .sa-public-media {
+        width: 108px;
+        min-width: 108px;
+        height: 82px
+    }
+}

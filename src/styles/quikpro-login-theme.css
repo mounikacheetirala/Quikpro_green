@@ -1,0 +1,266 @@
+/* ==========================================================================
+   QuikPro login page: teal + orange theme
+   Loaded after react-auth.css, scoped to .react-auth-login-page
+   ========================================================================== */
+
+/* Dark teal bar for the (normally hidden) login header, kept in sync */
+.qp-login-header {
+  background: #02464f;
+  color: #fff;
+  border-bottom: 0;
+  box-shadow: 0 4px 18px rgba(1, 58, 67, 0.28);
+}
+
+.qp-login-nav a,
+.qp-login-account {
+  color: #fff;
+}
+
+.qp-login-nav a:hover,
+.qp-login-nav a:focus-visible,
+.qp-login-account:hover,
+.qp-login-account:focus-visible {
+  color: #ffb21a;
+}
+
+.qp-login-account {
+  border-left-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------------- Page + split layout ---------------- */
+body:has(.react-auth-login-page),
+#root:has(.react-auth-login-page) {
+  background: #fefdfb !important;
+}
+
+.react-auth-login-page {
+  --auth-title: #013a43;
+  --auth-text: #4a5a5d;
+  --auth-muted: #4a5a5d;
+  --auth-accent: #02464f;
+  background: #fefdfb !important;
+  color: #16292c;
+}
+
+.react-auth-login-page .react-auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 28px 24px;
+}
+
+.react-auth-login-page .react-auth-split-layout {
+  grid-template-columns: repeat(2, minmax(0, 520px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px;
+  min-height: 0;
+  padding: 0;
+}
+
+.react-auth-login-page .react-auth-form-column {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+}
+
+.react-auth-login-page .react-auth-card {
+  width: 100%;
+  min-height: 500px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 14px 38px rgba(1, 58, 67, 0.14);
+}
+
+.react-auth-login-page .react-auth-content {
+  max-width: 100%;
+}
+
+.qp-login-card-brand {
+  display: inline-flex;
+  margin-bottom: clamp(20px, 3vh, 36px);
+}
+
+.qp-login-card-brand img {
+  display: block;
+  width: 170px;
+  height: auto;
+}
+
+/* ---------------- Form styling ---------------- */
+.react-auth-login-page .react-auth-eyebrow {
+  border: 1px solid #bfe3df;
+  background: #e3f3f1;
+  color: #02464f;
+}
+
+.react-auth-login-page .react-auth-content h1 {
+  color: #013a43;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.react-auth-login-page .react-auth-content p {
+  color: #4a5a5d;
+  text-align: center;
+}
+
+.react-auth-login-page .react-auth-field input {
+  border: 1.5px solid #d5dfe1;
+  border-radius: 10px;
+  background: #f8fafb;
+  color: #16292c;
+}
+
+.react-auth-login-page .react-auth-field input:focus {
+  border-color: #028d8a;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(2, 141, 138, 0.16);
+  outline: none;
+}
+
+.react-auth-login-page .react-auth-primary-button {
+  border: 0;
+  border-radius: 10px;
+  background: #ff800e;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 128, 14, 0.28);
+}
+
+.react-auth-login-page .react-auth-primary-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ff9a2e 0%, #ff800e 100%);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(255, 122, 0, 0.42);
+}
+
+.react-auth-login-page .react-auth-primary-button:disabled {
+  background: #f2c9a0;
+  color: #fff;
+  box-shadow: none;
+}
+
+.react-auth-login-page .react-auth-primary-button:focus-visible,
+.react-auth-login-page .react-auth-text-button:focus-visible,
+.react-auth-login-page .react-auth-register-links a:focus-visible {
+  outline: 3px solid rgba(2, 141, 138, 0.45);
+  outline-offset: 3px;
+}
+
+.react-auth-login-page .react-auth-register-links a,
+.react-auth-login-page .react-auth-text-button {
+  color: #02464f;
+}
+
+.react-auth-login-page .react-auth-register-links a:hover,
+.react-auth-login-page .react-auth-text-button:hover {
+  color: #ff7a00;
+}
+
+/* ---------------- Brand panel (left) ---------------- */
+.react-auth-login-page .react-auth-image-column {
+  order: -1;
+  display: flex;
+  align-self: stretch !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.qp-login-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #013a43 0%, #02464f 58%, #013a43 100%) !important;
+  box-shadow: 0 14px 38px rgba(1, 58, 67, 0.14);
+  color: #fff;
+}
+
+.qp-login-panel::before,
+.qp-login-panel::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.qp-login-panel::before {
+  width: 220px;
+  height: 220px;
+  top: -60px;
+  right: -60px;
+  border: 2px solid rgba(255, 128, 14, 0.35);
+  background: radial-gradient(circle, rgba(2, 141, 138, 0.25) 0%, transparent 70%);
+}
+
+.qp-login-panel::after {
+  width: 180px;
+  height: 180px;
+  bottom: -50px;
+  left: -50px;
+  border: 2px solid rgba(201, 243, 227, 0.25);
+  background: radial-gradient(circle, rgba(255, 128, 14, 0.14) 0%, transparent 70%);
+}
+
+.qp-login-panel-copy,
+.qp-login-panel-inset,
+.react-auth-login-page .qp-login-panel .qp-login-service-icon {
+  display: none !important;
+}
+
+.qp-login-panel-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.qp-login-panel-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 42%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, #000 42%, transparent 82%);
+}
+
+
+
+/* ---------------- Tablet / mobile ---------------- */
+@media (max-width: 920px) {
+  .react-auth-login-page .react-auth-split-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .react-auth-login-page .react-auth-form-column {
+    padding: 28px 22px 40px;
+  }
+
+  .react-auth-login-page .react-auth-mobile-image {
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #013a43, #02464f);
+  }
+}

@@ -1,0 +1,37 @@
+.slk-panel{padding:18px;border:1px solid #e5e7eb;background:#fff;border-radius:18px;color:#02464f;margin:18px 0;max-width:100%}
+.slk-panel h2,.slk-panel h3{margin:4px 0 8px;font-family:inherit;color:#17171c}.slk-panel p{margin:8px 0;line-height:1.55}
+.slk-eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;color:#02464f}
+.slk-summary,.slk-pending{padding:14px;margin:12px 0;border:1px solid #e5e7eb;border-radius:11px;background:#ffffff;display:grid;gap:5px}
+.slk-pending{border-color:#fafafa;background:#ffffff}
+.slk-summary a{color:#02464f;text-decoration:underline}.slk-panel small{display:block;color:#17171c;margin:7px 0;font-size:12px}
+.slk-form{display:grid;gap:14px;max-width:100%}.slk-form label,.slk-pending label{display:grid;gap:6px;font-size:13px;font-weight:650;min-width:0}
+.slk-form input,.slk-form textarea,.slk-pending input{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:9px;color:#17171c;background:#fff;min-width:0;font:inherit}
+.slk-line{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.slk-line>*{flex:1;min-width:150px}
+.slk-panel button{cursor:pointer;border:1px solid #02464f;padding:10px 14px;border-radius:9px;background:#fff;color:#02464f;font-weight:700}
+.slk-panel button:disabled{opacity:.5;cursor:not-allowed}.slk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.slk-panel .slk-primary,.slk-actions button:first-child,.slk-panel .slk-danger{background:#fff;border-color:#02464f;color:#02464f}
+.slk-error{background:#e5e7eb;color:#02464f;padding:10px;border-radius:8px}.slk-success{background:#e5e7eb;color:#02464f;padding:10px;border-radius:8px}
+
+/* Device GPS is a coordinate picker, never an implicit KYC approval. */
+.slk-current-location{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.slk-current-location>span{color:#02464f;font-size:12px;line-height:1.5;flex:1;min-width:220px}
+.slk-panel .slk-gps-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid #02464f;color:#02464f;min-height:43px;padding:10px 16px;white-space:nowrap}
+.slk-panel .slk-gps-button:hover:not(:disabled){background:#fafafa;border-color:#02464f}
+.slk-panel .slk-gps-button:focus-visible{outline:3px solid #02464f;outline-offset:2px}
+.slk-gps-button>span{font-size:19px;line-height:1}
+.slk-panel .slk-gps-accuracy{margin-top:-12px;color:#02464f}
+@media(max-width:600px){.slk-current-location{align-items:stretch}.slk-current-location>span{min-width:100%}.slk-gps-button{width:100%}}
+
+/* Lightweight location review: no map, API request, or editor until opened. */
+.slk-disclosure{border:1px solid #e5e7eb;background:#fff;border-radius:16px;margin:16px 0;overflow:hidden}
+.slk-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;cursor:pointer;list-style:none;color:#02464f}
+.slk-disclosure>summary::-webkit-details-marker{display:none}
+.slk-disclosure>summary strong{display:block;font-size:1rem}
+.slk-disclosure>summary small{display:block;margin:5px 0 0;font-size:.82rem;color:#17171c;line-height:1.5}
+.slk-disclosure .slk-expand-label{flex-shrink:0;color:#02464f;font-weight:750;font-size:.85rem}
+.slk-disclosure[open]>summary{border-bottom:1px solid #e5e7eb;background:#ffffff}
+.slk-disclosure .slk-panel{border:0;border-radius:0;margin:0}
+.slk-change-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:16px 0}
+.slk-change-toggle p{margin:0;color:#02464f;font-size:.85rem}
+.verification-location-section{margin:24px 0}
+@media(max-width:640px){.slk-disclosure>summary{flex-direction:column;align-items:flex-start}.slk-change-toggle{display:block}.slk-change-toggle button{width:100%}}

@@ -1,0 +1,995 @@
+.react-addresses-page {
+
+    --addresses-olive: #02464f;
+
+    --addresses-olive-hover: #02464f;
+
+    --addresses-olive-soft: #e5e7eb;
+
+    --addresses-ink: #17171c;
+
+    --addresses-muted: #62626b;
+
+    --addresses-border: #e5e7eb;
+    --addresses-page-gutter: var(--qp-page-gutter);
+
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+
+    padding: var(--qp-page-block) var(--addresses-page-gutter) 48px;
+
+    box-sizing: border-box;
+
+    background: var(--qp-page-background);
+
+    color: var(--addresses-ink);
+
+    font-family: Geist, Inter, "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+
+  }
+
+
+
+  .react-addresses-page *,
+
+  .react-addresses-page *::before,
+
+  .react-addresses-page *::after {
+
+    box-sizing: border-box;
+
+    font-family: Geist, Inter, "Segoe UI", system-ui, sans-serif !important;
+
+  }
+
+
+
+  .addresses-page-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 24px;
+
+    padding: var(--qp-card-padding);
+
+    border: 1px solid var(--qp-border-strong);
+
+    border-left: 4px solid #02464f;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow: var(--qp-shadow-raised);
+
+  }
+
+
+
+  .addresses-page-eyebrow {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--addresses-olive);
+
+    font-size: 0.78rem;
+
+    font-weight: 850;
+
+    letter-spacing: 0.09em;
+
+    text-transform: uppercase;
+
+  }
+
+
+
+  .addresses-page-heading h1 {
+
+    margin: 0;
+
+    color: var(--addresses-ink);
+
+    font-size: clamp(1.75rem, 2.2vw, 2rem);
+    font-weight: 600;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.04em;
+
+  }
+
+
+
+  .addresses-page-heading p {
+
+    margin: 10px 0 0;
+
+    color: var(--addresses-muted);
+
+  }
+
+
+
+  .addresses-page-button {
+
+    min-height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    border: 1px solid var(--addresses-olive);
+
+    border-radius: 11px;
+
+    font: inherit;
+
+    font-size: 0.86rem;
+
+    font-weight: 780;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+
+      transform 150ms ease,
+
+      background-color 150ms ease,
+
+      border-color 150ms ease;
+
+  }
+
+
+
+  .addresses-page-button:hover {
+
+    transform: translateY(-1px);
+
+  }
+
+
+
+  .addresses-page-button:disabled {
+
+    cursor: wait;
+
+    opacity: 0.6;
+
+    transform: none;
+
+  }
+
+
+
+  .addresses-page-button-primary {
+
+    border-color: var(--addresses-olive);
+
+    background: #ffffff;
+
+    color: var(--addresses-olive);
+
+    box-shadow: none;
+
+  }
+
+
+
+  .addresses-page-button-primary:hover {
+
+    border-color: var(--addresses-olive);
+
+    background: #fafafa;
+
+    color: var(--addresses-olive);
+
+  }
+
+
+
+  .addresses-page-button-secondary {
+
+    border-color: var(--addresses-olive);
+
+    background: #ffffff;
+
+    color: var(--addresses-ink);
+
+  }
+
+
+
+  .addresses-page-button-secondary:hover {
+
+    border-color: var(--addresses-olive);
+
+    background: var(--addresses-olive-soft);
+
+  }
+
+
+
+  .addresses-page-button-success {
+
+    border-color: var(--addresses-olive);
+
+    background: #ffffff;
+
+    color: var(--addresses-olive);
+
+  }
+
+
+
+  .addresses-page-button-success:hover {
+
+    border-color: var(--addresses-olive);
+
+    background: #fafafa;
+
+    color: var(--addresses-olive);
+
+  }
+
+
+
+  .addresses-page-button-danger {
+
+    border-color: var(--addresses-olive);
+
+    background: #ffffff;
+
+    color: #02464f;
+
+  }
+
+
+
+  .addresses-page-button:focus-visible {
+
+    outline: 3px solid rgba(2, 70, 79, 0.22);
+
+    outline-offset: 2px;
+
+  }
+
+
+
+  .addresses-page-list {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+
+    gap: 18px;
+
+  }
+
+
+
+  .addresses-page-card {
+
+    position: relative;
+
+    padding: 22px;
+
+    border: 1px solid var(--addresses-border);
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow: 0 15px 38px rgba(2, 70, 79, 0.06);
+
+  }
+
+
+
+  .addresses-page-card-default {
+
+    border-color: var(--addresses-olive);
+
+    box-shadow: 0 15px 38px rgba(2, 70, 79, 0.1);
+
+  }
+
+
+
+  .addresses-page-top {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 18px;
+
+  }
+
+
+
+  .addresses-page-top strong {
+
+    color: var(--addresses-ink);
+
+    font-size: 1.08rem;
+
+  }
+
+
+
+  .addresses-page-type {
+
+    display: inline-flex;
+
+    padding: 6px 9px;
+
+    border-radius: 999px;
+
+    background: #e5e7eb;
+
+    color: var(--addresses-muted);
+
+    font-size: 0.71rem;
+
+    font-weight: 820;
+
+    text-transform: capitalize;
+
+  }
+
+
+
+  .addresses-page-default {
+
+    display: inline-flex;
+
+    margin-top: 12px;
+
+    padding: 6px 9px;
+
+    border-radius: 999px;
+
+    background: var(--addresses-olive-soft);
+
+    color: var(--addresses-olive);
+
+    font-size: 0.7rem;
+
+    font-weight: 850;
+
+  }
+
+
+
+  .addresses-page-card p {
+
+    margin: 10px 0 0;
+
+    color: var(--addresses-muted);
+
+    line-height: 1.52;
+
+  }
+
+
+
+  .addresses-page-phone {
+
+    color: var(--addresses-ink) !important;
+
+  }
+
+
+
+  .addresses-page-gps {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--addresses-olive);
+
+    font-size: 0.74rem;
+
+    font-weight: 700;
+
+  }
+
+
+
+  .addresses-page-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 20px;
+
+    padding-top: 17px;
+
+    border-top: 1px solid var(--addresses-border);
+
+  }
+
+
+
+  .addresses-page-alert,
+
+  .addresses-page-loading,
+
+  .addresses-page-empty {
+
+    padding: 30px 24px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+  }
+
+
+
+  .addresses-page-alert-error {
+
+    margin-bottom: 20px;
+
+    border: 1px solid #fafafa;
+
+    background: #e5e7eb;
+
+    color: #02464f;
+
+    font-weight: 650;
+
+  }
+
+
+
+  .addresses-page-alert-success {
+
+    margin-bottom: 20px;
+
+    border: 1px solid var(--addresses-border);
+
+    background: var(--addresses-olive-soft);
+
+    color: var(--addresses-olive);
+
+    font-weight: 650;
+
+  }
+
+
+
+  .addresses-page-loading,
+
+  .addresses-page-empty {
+
+    border: 1px solid var(--addresses-border);
+
+    background: #ffffff;
+
+    box-shadow: 0 18px 46px rgba(2, 70, 79, 0.07);
+
+  }
+
+
+
+  .addresses-page-empty > div {
+
+    font-size: 4rem;
+
+  }
+
+
+
+  .addresses-page-empty h2 {
+
+    margin: 14px 0 8px;
+
+    color: var(--addresses-ink);
+
+  }
+
+
+
+  .addresses-page-empty p {
+
+    margin: 0 auto 22px;
+
+    max-width: 520px;
+
+    color: var(--addresses-muted);
+
+  }
+
+
+
+  @media (max-width: 1000px) {
+
+    .react-addresses-page {
+
+      width: 100%;
+
+      max-width: none;
+
+      padding-top: 28px;
+      padding-right: var(--addresses-page-gutter);
+      padding-bottom: 50px;
+      padding-left: var(--addresses-page-gutter);
+
+    }
+
+  }
+
+
+
+  @media (max-width: 760px) {
+
+    .react-addresses-page {
+
+      min-height: 100dvh;
+
+      padding-top: 12px;
+      padding-right: var(--addresses-page-gutter);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      padding-left: var(--addresses-page-gutter);
+
+      background: #e5e7eb;
+
+    }
+
+
+
+    /* Compact mobile heading: title + action stay in one clean row. */
+
+    .addresses-page-heading {
+
+      width: 100%;
+
+      display: grid;
+
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      align-items: center;
+
+      gap: 10px;
+
+      margin: 0 0 12px;
+
+      padding: 2px 0 0;
+
+    }
+
+
+
+    .addresses-page-heading > div {
+
+      min-width: 0;
+
+    }
+
+
+
+    .addresses-page-eyebrow,
+
+    .addresses-page-heading p {
+
+      display: none;
+
+    }
+
+
+
+    .addresses-page-heading h1 {
+
+      margin: 0;
+
+      font-size: clamp(1.55rem, 7vw, 1.9rem);
+
+      line-height: 1;
+
+      letter-spacing: -0.035em;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .addresses-page-heading .addresses-page-button {
+
+      width: auto;
+
+      min-height: 38px;
+
+      padding: 8px 12px;
+
+      border-radius: 10px;
+
+      box-shadow: none;
+
+      font-size: .76rem;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .addresses-page-alert,
+
+    .addresses-page-loading,
+
+    .addresses-page-empty {
+
+      padding: 14px 12px;
+
+      border-radius: 14px;
+
+      font-size: .86rem;
+
+    }
+
+
+
+    .addresses-page-alert-error,
+
+    .addresses-page-alert-success {
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .addresses-page-list {
+
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 9px;
+
+    }
+
+
+
+    .addresses-page-card {
+
+      width: 100%;
+
+      min-width: 0;
+
+      padding: 13px;
+
+      border-radius: 15px;
+
+      box-shadow: 0 8px 22px rgba(2, 70, 79, .055);
+
+    }
+
+
+
+    .addresses-page-card-default {
+
+      border-width: 1.5px;
+
+      box-shadow: 0 8px 22px rgba(2, 70, 79, .085);
+
+    }
+
+
+
+    .addresses-page-top {
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+
+
+    .addresses-page-top strong {
+
+      min-width: 0;
+
+      font-size: 1rem;
+
+      line-height: 1.15;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+
+    .addresses-page-type {
+
+      flex: 0 0 auto;
+
+      padding: 5px 8px;
+
+      font-size: .64rem;
+
+    }
+
+
+
+    .addresses-page-default {
+
+      margin-top: 7px;
+
+      padding: 4px 7px;
+
+      font-size: .62rem;
+
+    }
+
+
+
+    .addresses-page-card p {
+
+      margin-top: 7px;
+
+      font-size: .82rem;
+
+      line-height: 1.35;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+
+    .addresses-page-phone {
+
+      margin-top: 8px !important;
+
+    }
+
+
+
+    .addresses-page-gps {
+
+      margin-top: 7px;
+
+      font-size: .65rem;
+
+      line-height: 1.3;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+
+    .addresses-page-actions {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 6px;
+
+      margin-top: 11px;
+
+      padding-top: 10px;
+
+    }
+
+
+
+    .addresses-page-actions .addresses-page-button {
+
+      width: 100%;
+
+      min-width: 0;
+
+      min-height: 36px;
+
+      padding: 7px 5px;
+
+      border-radius: 9px;
+
+      font-size: .71rem;
+
+      line-height: 1.05;
+
+      white-space: normal;
+
+    }
+
+
+
+    /* When the address is already default there are only two actions. */
+
+    .addresses-page-card-default .addresses-page-actions {
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+
+
+    .addresses-page-empty {
+
+      padding: 24px 16px;
+
+    }
+
+
+
+    .addresses-page-empty > div {
+
+      font-size: 2.8rem;
+
+    }
+
+
+
+    .addresses-page-empty h2 {
+
+      margin: 10px 0 5px;
+
+      font-size: 1.3rem;
+
+    }
+
+
+
+    .addresses-page-empty p {
+
+      margin-bottom: 14px;
+
+      font-size: .83rem;
+
+      line-height: 1.4;
+
+    }
+
+
+
+    .addresses-page-empty .addresses-page-button {
+
+      width: 100%;
+
+    }
+
+  }
+
+
+
+  @media (max-width: 390px) {
+
+    .react-addresses-page {
+
+      --addresses-page-gutter: var(--qp-page-gutter);
+
+    }
+
+
+
+    .addresses-page-heading {
+
+      gap: 7px;
+
+    }
+
+
+
+    .addresses-page-heading h1 {
+
+      font-size: 1.45rem;
+
+    }
+
+
+
+    .addresses-page-heading .addresses-page-button {
+
+      min-height: 36px;
+
+      padding: 7px 9px;
+
+      font-size: .7rem;
+
+    }
+
+
+
+    .addresses-page-card {
+
+      padding: 11px;
+
+      border-radius: 13px;
+
+    }
+
+
+
+    .addresses-page-actions {
+
+      gap: 5px;
+
+    }
+
+
+
+    .addresses-page-actions .addresses-page-button {
+
+      min-height: 34px;
+
+      padding-inline: 3px;
+
+      font-size: .67rem;
+
+    }
+
+  }
+
+  /* ================================================================
+     ADDRESSES PAGE — SAME HORIZONTAL GUTTER AS PUBLIC ORDER PAGE
+     ================================================================ */
+
+
+
+
+
+  .react-addresses-page,
+  .addresses-page-heading,
+  .addresses-page-list,
+  .addresses-page-alert,
+  .addresses-page-loading,
+  .addresses-page-empty {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .addresses-page-heading,
+  .addresses-page-list,
+  .addresses-page-alert,
+  .addresses-page-loading,
+  .addresses-page-empty {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+
+/* =========================================================
+   MOBILE FIT FIX (CSS only)
+   The compact mobile header keeps no card chrome, so the old
+   left accent bar / border / shadow no longer clip at the edge.
+========================================================= */
+@media (max-width: 760px) {
+  .addresses-page-heading {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 4px 0 0;
+  }
+}
